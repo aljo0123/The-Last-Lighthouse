@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+  background: #09110f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at center, #15201d 0%, #09110f 72%);
+}
+
+#app {
+  display: contents;
+}
+
+canvas {
+  display: block;
+  max-width: 100vw;
+  max-height: 100dvh;
+  outline: none;
+  touch-action: none;
+}
+
+::selection {
+  color: #101714;
+  background: #c3bd8f;
+}

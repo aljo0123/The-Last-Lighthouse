@@ -1,0 +1,50 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+playwright-report
+test-results
+
+# Session scratch: capture/probe/serve logs and probe JSON at repo root.
+# Durable evidence lives under artifacts/; these are run-by-run leftovers.
+capture-log*.txt
+probe-test*.json
+serve-log*.txt
+test-*.txt
+tmp_add.txt
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Root session clutter (capture/test/serve logs, probe outputs)
+capture-log*.txt
+probe-test*.json
+serve-log*.txt
+test-*.txt
+test-*.json
+tmp_add.txt
+vite-log.txt
+
+# Root session clutter (debug captures, add/edit/temp state)
+debug.log
+.tmp_add.txt
+.tmp_edit*.txt
+.tmp_state*.json
+.tmp_add.txt

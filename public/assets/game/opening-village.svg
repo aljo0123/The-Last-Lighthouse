@@ -1,0 +1,389 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a141a"/>
+      <stop offset="0.3" stop-color="#163039"/>
+      <stop offset="0.58" stop-color="#32505a"/>
+      <stop offset="0.8" stop-color="#65797a"/>
+      <stop offset="1" stop-color="#9a9a84"/>
+    </linearGradient>
+
+    <radialGradient id="duskGlow" cx="0.77" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#c9a97a" stop-opacity="0.45"/>
+      <stop offset="0.55" stop-color="#9d8c6f" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#9d8c6f" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4d6b74"/>
+      <stop offset="0.3" stop-color="#31505c"/>
+      <stop offset="1" stop-color="#1c303a"/>
+    </linearGradient>
+
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#425546"/>
+      <stop offset="0.4" stop-color="#2f4137"/>
+      <stop offset="1" stop-color="#151f1e"/>
+    </linearGradient>
+
+    <linearGradient id="headland" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b4046"/>
+      <stop offset="0.55" stop-color="#1f3036"/>
+      <stop offset="1" stop-color="#15242a"/>
+    </linearGradient>
+
+    <linearGradient id="path" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#79736a"/>
+      <stop offset="0.45" stop-color="#5f5a51"/>
+      <stop offset="1" stop-color="#3d3a35"/>
+    </linearGradient>
+
+    <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe6a8" stop-opacity="0.85"/>
+      <stop offset="0.35" stop-color="#f2cc82" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#e7bb71" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="vig" cx="0.5" cy="0.46" r="0.78">
+      <stop offset="0.5" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.82" stop-color="#02070a" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#01050700" stop-opacity="0.72"/>
+    </radialGradient>
+
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6d4cf" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#c6d4cf" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#c6d4cf" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="beam" x1="1" y1="0.5" x2="0" y2="0.5">
+      <stop offset="0" stop-color="#ffe1a0" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ffe1a0" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="soft" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+
+    <filter id="soft6" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <filter id="paint" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="3" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <filter id="paintFine" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.03" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <!-- SKY -->
+  <rect width="1920" height="566" fill="url(#sky)"/>
+  <rect width="1920" height="566" fill="url(#duskGlow)"/>
+
+  <!-- High cloud bank -->
+  <g filter="url(#paint)" opacity="0.95">
+    <path d="M-60 66 C 240 18 470 88 760 52 C 1060 14 1320 78 1600 40 C 1760 18 1880 44 1980 26 L1980 -40 L-60 -40 Z"
+          fill="#0b161d"/>
+    <path d="M-60 176 C 200 130 430 196 700 168 C 990 138 1240 204 1520 176 C 1700 158 1860 190 1980 172 L1980 96 C 1780 122 1560 84 1300 112 C 1020 142 760 96 480 126 C 260 150 90 118 -60 138 Z"
+          fill="#11222b" opacity="0.85"/>
+  </g>
+
+  <!-- Mid sky clouds -->
+  <g filter="url(#soft)" opacity="0.75">
+    <ellipse cx="380" cy="286" rx="330" ry="58" fill="#27424e"/>
+    <ellipse cx="880" cy="242" rx="300" ry="46" fill="#203945"/>
+    <ellipse cx="1420" cy="300" rx="380" ry="62" fill="#2a4551"/>
+    <ellipse cx="1740" cy="236" rx="260" ry="44" fill="#1d3540"/>
+    <ellipse cx="1080" cy="360" rx="420" ry="52" fill="#3b5a63" opacity="0.7"/>
+  </g>
+
+  <!-- Low clouds warmed by the last light -->
+  <g filter="url(#soft)">
+    <ellipse cx="1360" cy="446" rx="460" ry="52" fill="#8b8b74" opacity="0.55"/>
+    <ellipse cx="1700" cy="470" rx="330" ry="42" fill="#b09a74" opacity="0.3"/>
+    <ellipse cx="520" cy="470" rx="420" ry="46" fill="#7c8a83" opacity="0.5"/>
+    <ellipse cx="140" cy="446" rx="280" ry="38" fill="#63787d" opacity="0.5"/>
+  </g>
+
+  <!-- Distant land across the water -->
+  <g filter="url(#paintFine)" opacity="0.9">
+    <path d="M-40 560 C 120 546 220 512 340 508 C 470 504 560 538 660 556 L660 604 L-40 604 Z" fill="#263a44"/>
+    <path d="M700 560 C 800 548 880 530 980 534 C 1060 537 1120 552 1180 566 L1180 604 L700 604 Z" fill="#22353f"/>
+  </g>
+
+  <!-- SEA -->
+  <rect x="0" y="556" width="1920" height="150" fill="url(#sea)"/>
+  <rect x="0" y="554" width="1920" height="4" fill="#7f9a9c" opacity="0.5"/>
+  <g opacity="0.4" filter="url(#soft6)">
+    <rect x="120" y="596" width="520" height="5" rx="3" fill="#87a0a2"/>
+    <rect x="760" y="580" width="380" height="4" rx="2" fill="#7f979b"/>
+    <rect x="1240" y="620" width="460" height="6" rx="3" fill="#71898e"/>
+    <rect x="380" y="644" width="600" height="6" rx="3" fill="#5f787e"/>
+    <rect x="1060" y="666" width="420" height="5" rx="3" fill="#5a7178"/>
+    <rect x="40" y="678" width="360" height="5" rx="3" fill="#4f666d"/>
+  </g>
+
+  <!-- HEADLAND WITH THE LIGHTHOUSE -->
+  <g filter="url(#paint)">
+    <path d="M1090 706 C 1140 640 1200 574 1290 528 C 1370 488 1450 470 1540 474 C 1660 478 1780 508 1980 512 L1980 720 L1090 720 Z"
+          fill="url(#headland)"/>
+    <path d="M1090 706 C 1150 636 1216 572 1300 532 C 1372 498 1444 484 1524 486 C 1470 512 1420 560 1392 618 C 1368 668 1358 704 1352 736 L1090 736 Z"
+          fill="#1a2a30" opacity="0.85"/>
+    <!-- cliff striations -->
+    <g stroke="#16242a" stroke-width="7" stroke-linecap="round" opacity="0.75" fill="none">
+      <path d="M1150 668 C 1196 624 1244 586 1300 554"/>
+      <path d="M1206 692 C 1252 650 1300 616 1352 590"/>
+      <path d="M1420 512 C 1478 496 1548 492 1620 500"/>
+      <path d="M1650 508 C 1740 520 1850 526 1950 524"/>
+    </g>
+    <g stroke="#33474d" stroke-width="5" stroke-linecap="round" opacity="0.55" fill="none">
+      <path d="M1168 646 C 1210 606 1258 574 1312 546"/>
+      <path d="M1440 528 C 1510 510 1584 508 1660 516"/>
+    </g>
+    <!-- mossy crest -->
+    <path d="M1150 640 C 1214 570 1300 516 1400 496 C 1500 478 1640 486 1780 500 C 1660 512 1520 522 1424 550 C 1330 578 1250 626 1196 676 Z"
+          fill="#32463c" opacity="0.7"/>
+  </g>
+
+  <!-- distant islet on the horizon -->
+  <path d="M880 558 C 920 532 968 524 1010 538 C 1044 549 1062 555 1084 558 Z" fill="#1e3039"/>
+
+  <!-- LIGHTHOUSE -->
+  <g>
+    <!-- warm wash on the rocks below -->
+    <ellipse cx="1508" cy="486" rx="150" ry="44" fill="#d8b877" opacity="0.16" filter="url(#soft6)"/>
+    <!-- rock perch -->
+    <path d="M1372 496 C 1400 466 1450 452 1508 452 C 1572 452 1622 468 1648 496 C 1620 520 1560 532 1506 532 C 1452 532 1400 520 1372 496 Z" fill="#22333a"/>
+    <path d="M1396 486 C 1424 464 1462 456 1508 456 C 1554 456 1592 466 1618 486 C 1560 476 1452 476 1396 486 Z" fill="#3a4f47" opacity="0.85"/>
+    <!-- tower -->
+    <path d="M1482 462 L1494 300 L1522 300 L1534 462 Z" fill="#b0aa96"/>
+    <path d="M1511 300 L1522 300 L1534 462 L1516 462 Z" fill="#8d8a7a" opacity="0.85"/>
+    <g fill="#4a5556">
+      <path d="M1487 400 L1529 400 L1531 420 L1485 420 Z"/>
+      <path d="M1491 352 L1525 352 L1527 370 L1489 370 Z"/>
+    </g>
+    <!-- gallery -->
+    <rect x="1484" y="290" width="48" height="12" rx="3" fill="#39434a"/>
+    <rect x="1490" y="284" width="36" height="6" fill="#4c565a"/>
+    <!-- lantern room -->
+    <rect x="1492" y="256" width="32" height="30" rx="3" fill="#f0d28a"/>
+    <rect x="1492" y="256" width="32" height="30" rx="3" fill="none" stroke="#3d474c" stroke-width="4"/>
+    <path d="M1508 256 L1508 286" stroke="#3d474c" stroke-width="4"/>
+    <circle cx="1508" cy="271" r="8" fill="#fff6dd"/>
+    <!-- cap -->
+    <path d="M1486 254 L1508 234 L1530 254 Z" fill="#39434a"/>
+    <circle cx="1508" cy="228" r="5" fill="#4a555a"/>
+    <!-- restrained beam -->
+    <path d="M1494 264 L1130 316 L1130 356 L1494 282 Z" fill="url(#beam)" opacity="0.5" filter="url(#soft6)"/>
+    <!-- glow -->
+    <circle cx="1508" cy="271" r="118" fill="url(#lampGlow)"/>
+    <circle cx="1508" cy="271" r="20" fill="#ffe9b4" opacity="0.5" filter="url(#soft6)"/>
+  </g>
+
+  <!-- MIST between water and village -->
+  <rect x="0" y="614" width="1920" height="96" fill="url(#mist)" filter="url(#soft)"/>
+
+  <!-- FOREGROUND LAND -->
+  <g filter="url(#paint)">
+    <path d="M-40 742 C 240 704 520 690 800 700 C 1080 710 1340 736 1620 736 C 1760 736 1870 730 1980 722 L1980 1140 L-40 1140 Z"
+          fill="url(#ground)"/>
+    <path d="M-40 742 C 240 704 520 690 800 700 C 1080 710 1340 736 1620 736 C 1760 736 1870 730 1980 722 L1980 752 C 1770 762 1560 772 1300 764 C 1020 756 740 730 460 740 C 260 748 90 764 -40 776 Z"
+          fill="#4a5c49" opacity="0.55"/>
+  </g>
+
+  <!-- worn path -->
+  <g filter="url(#paintFine)">
+    <path d="M690 1140 C 700 1010 760 916 848 856 C 900 820 946 796 986 782 L1046 806 C 990 826 934 858 892 906 C 830 976 806 1050 800 1140 Z"
+          fill="url(#path)" opacity="0.92"/>
+    <path d="M726 1140 C 736 1030 786 946 856 894 C 906 856 950 832 992 816 L1014 826 C 956 852 906 890 868 942 C 820 1006 796 1064 792 1140 Z"
+          fill="#8a8377" opacity="0.25"/>
+    <g fill="#6f6a5f" opacity="0.75">
+      <ellipse cx="852" cy="962" rx="26" ry="9"/>
+      <ellipse cx="916" cy="892" rx="21" ry="7"/>
+      <ellipse cx="792" cy="1046" rx="30" ry="10"/>
+      <ellipse cx="966" cy="846" rx="16" ry="6"/>
+    </g>
+  </g>
+
+  <!-- VILLAGE -->
+  <g filter="url(#paintFine)">
+    <!-- far left cottage -->
+    <g>
+      <path d="M132 654 L214 596 L298 654 Z" fill="#414f4c"/>
+      <rect x="146" y="650" width="138" height="72" fill="#83897f"/>
+      <rect x="146" y="650" width="138" height="72" fill="none" stroke="#212e2c" stroke-width="5"/>
+      <rect x="246" y="606" width="22" height="36" fill="#5d6158" stroke="#212e2c" stroke-width="4"/>
+      <rect x="170" y="672" width="30" height="34" fill="#16211f"/>
+      <rect x="236" y="672" width="30" height="34" fill="#16211f"/>
+      <rect x="200" y="700" width="26" height="22" fill="#2f2a24"/>
+      <path d="M136 656 C 180 646 250 646 296 656 L296 646 C 250 638 180 638 136 646 Z" fill="#35423f"/>
+    </g>
+
+    <!-- left cottage with a collapsed roof -->
+    <g>
+      <rect x="378" y="664" width="252" height="98" fill="#8e8878"/>
+      <rect x="378" y="664" width="252" height="98" fill="none" stroke="#212e2c" stroke-width="6"/>
+      <!-- intact left roof slope -->
+      <path d="M356 668 L502 578 L512 592 L372 682 Z" fill="#46514a"/>
+      <!-- broken right slope -->
+      <path d="M516 590 L604 646 L648 664 L636 676 L590 660 L520 630 Z" fill="#46514a"/>
+      <path d="M520 596 l26 16 -18 22 30 14 -14 20" fill="none" stroke="#2a3330" stroke-width="7" stroke-linecap="round"/>
+      <!-- exposed rafters -->
+      <g stroke="#5d5a4e" stroke-width="6" stroke-linecap="round">
+        <path d="M524 594 L574 640"/>
+        <path d="M548 586 L596 626"/>
+      </g>
+      <!-- chimney, leaning -->
+      <path d="M432 620 L470 620 L476 566 L438 560 Z" fill="#6b6153" stroke="#212e2c" stroke-width="5"/>
+      <!-- windows: one dark, one boarded -->
+      <rect x="404" y="694" width="42" height="46" fill="#16211f"/>
+      <rect x="558" y="694" width="42" height="46" fill="#1b2523"/>
+      <g stroke="#6f6350" stroke-width="7" stroke-linecap="round">
+        <path d="M554 694 L604 742"/>
+        <path d="M604 694 L554 742"/>
+      </g>
+      <rect x="478" y="712" width="34" height="50" fill="#2c261f"/>
+      <!-- overgrowth at the base -->
+      <g stroke="#33452f" stroke-width="5" stroke-linecap="round" fill="none">
+        <path d="M392 762 c 6 -18 4 -30 -4 -42"/>
+        <path d="M406 762 c 2 -16 10 -26 20 -34"/>
+        <path d="M586 762 c -4 -20 0 -32 10 -44"/>
+        <path d="M612 762 c 4 -16 12 -24 22 -30"/>
+      </g>
+    </g>
+
+    <!-- centre-left cottage -->
+    <g>
+      <path d="M664 668 L742 610 L822 668 Z" fill="#3d4a49"/>
+      <rect x="676" y="664" width="134" height="70" fill="#7c857d"/>
+      <rect x="676" y="664" width="134" height="70" fill="none" stroke="#212e2c" stroke-width="5"/>
+      <rect x="770" y="624" width="20" height="34" fill="#5a5f57" stroke="#212e2c" stroke-width="4"/>
+      <rect x="700" y="686" width="28" height="32" fill="#16211f"/>
+      <rect x="760" y="686" width="28" height="32" fill="#16211f"/>
+      <rect x="726" y="712" width="26" height="22" fill="#2b2620"/>
+    </g>
+
+    <!-- centre-right cottage -->
+    <g>
+      <path d="M994 676 L1104 594 L1216 676 Z" fill="#46514a"/>
+      <rect x="1006" y="672" width="204" height="88" fill="#8b8574"/>
+      <rect x="1006" y="672" width="204" height="88" fill="none" stroke="#212e2c" stroke-width="6"/>
+      <path d="M1000 678 L1104 602 L1214 678 L1214 668 L1104 590 L1000 668 Z" fill="#3a4642"/>
+      <path d="M1044 636 L1082 636 L1086 596 L1048 592 Z" fill="#6a6153" stroke="#212e2c" stroke-width="5"/>
+      <rect x="1036" y="700" width="44" height="46" fill="#16211f"/>
+      <rect x="1136" y="700" width="44" height="46" fill="#16211f"/>
+      <rect x="1090" y="720" width="34" height="40" fill="#2c261f"/>
+      <path d="M1010 678 C 1060 668 1160 668 1210 678" fill="none" stroke="#5b6660" stroke-width="5" opacity="0.6"/>
+    </g>
+
+    <!-- right hut below the headland -->
+    <g>
+      <path d="M1258 664 L1332 612 L1406 664 Z" fill="#414d47"/>
+      <rect x="1268" y="660" width="128" height="62" fill="#7f8474"/>
+      <rect x="1268" y="660" width="128" height="62" fill="none" stroke="#212e2c" stroke-width="5"/>
+      <rect x="1294" y="682" width="30" height="34" fill="#16211f"/>
+      <rect x="1348" y="682" width="30" height="40" fill="#2b2620"/>
+      <path d="M1262 666 C 1300 656 1370 656 1404 666" fill="none" stroke="#5a645d" stroke-width="5" opacity="0.6"/>
+    </g>
+
+    <!-- ruined wall near the path -->
+    <g>
+      <path d="M840 812 L840 764 L866 764 L866 786 L896 786 L896 752 L922 752 L922 800 L954 800 L954 822 Z"
+            fill="#6f6a5c" stroke="#212e2c" stroke-width="5"/>
+      <path d="M846 776 L946 776" stroke="#4c4a41" stroke-width="5" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- leaning fence following the path -->
+  <g stroke="#4a4238" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M1178 846 L1172 800"/>
+    <path d="M1268 866 L1264 818"/>
+    <path d="M1358 884 L1356 838"/>
+    <path d="M1176 818 C 1240 834 1300 850 1356 858" stroke="#5b5145" stroke-width="7"/>
+    <path d="M1174 834 C 1238 850 1298 866 1356 874" stroke="#5b5145" stroke-width="6" opacity="0.8"/>
+  </g>
+
+  <!-- bare tree on the left, framing the shot -->
+  <g stroke="#18231f" fill="none" stroke-linecap="round">
+    <path d="M96 872 C 104 800 106 740 96 672 C 90 630 96 596 116 566" stroke-width="26"/>
+    <path d="M100 700 C 66 668 44 646 24 612" stroke-width="15"/>
+    <path d="M104 664 C 140 634 164 616 186 586" stroke-width="14"/>
+    <path d="M110 616 C 92 590 82 574 76 548" stroke-width="10"/>
+    <path d="M114 604 C 142 586 160 574 176 552" stroke-width="9"/>
+    <path d="M32 620 C 22 606 16 596 12 582" stroke-width="7"/>
+    <path d="M180 592 C 194 578 202 568 208 556" stroke-width="6"/>
+  </g>
+
+  <!-- shrubs -->
+  <g fill="#22332b" opacity="0.95">
+    <ellipse cx="330" cy="778" rx="72" ry="34"/>
+    <ellipse cx="286" cy="768" rx="46" ry="26" fill="#2b3f33"/>
+    <ellipse cx="1470" cy="800" rx="86" ry="38"/>
+    <ellipse cx="1536" cy="790" rx="54" ry="28" fill="#2b3f33"/>
+    <ellipse cx="700" cy="836" rx="66" ry="30"/>
+  </g>
+
+  <!-- FOREGROUND -->
+  <g>
+    <path d="M-40 946 C 300 906 640 926 960 946 C 1300 968 1640 950 1980 924 L1980 1140 L-40 1140 Z"
+          fill="#111b1c" opacity="0.92"/>
+    <path d="M-40 1004 C 340 976 700 1004 1040 1024 C 1360 1042 1700 1024 1980 1002 L1980 1140 L-40 1140 Z"
+          fill="#0b1415"/>
+  </g>
+
+  <!-- foreground grasses -->
+  <g stroke="#1d2b26" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M180 1044 c 8 -40 6 -66 -6 -92"/>
+    <path d="M210 1050 c -2 -44 8 -70 26 -94"/>
+    <path d="M246 1046 c 12 -34 30 -54 52 -68"/>
+    <path d="M520 1058 c 6 -44 2 -70 -12 -96"/>
+    <path d="M556 1062 c -4 -46 6 -74 26 -100"/>
+    <path d="M1180 1064 c 10 -42 8 -68 -6 -94"/>
+    <path d="M1220 1066 c -4 -46 8 -72 28 -96"/>
+    <path d="M1640 1056 c 8 -42 6 -68 -8 -92"/>
+    <path d="M1684 1060 c -2 -44 10 -70 30 -92"/>
+  </g>
+
+  <!-- fern silhouette, lower left -->
+  <g fill="#0e1a19">
+    <path d="M40 1096 C 74 1040 96 992 104 936 C 124 984 136 1032 142 1096 Z"/>
+    <path d="M96 1096 C 138 1054 176 1022 214 1002 C 200 1046 176 1078 152 1096 Z"/>
+    <path d="M-10 1096 C 8 1058 24 1030 44 1010 C 42 1046 34 1074 26 1096 Z"/>
+    <path d="M170 1096 C 214 1070 252 1052 296 1044 C 268 1074 236 1092 210 1096 Z"/>
+  </g>
+
+  <!-- rocks, lower right -->
+  <g fill="#101b1b">
+    <path d="M1730 1096 C 1744 1050 1782 1022 1826 1024 C 1874 1026 1904 1058 1912 1096 Z"/>
+    <path d="M1636 1096 C 1646 1064 1670 1046 1698 1048 C 1724 1050 1740 1070 1746 1096 Z"/>
+  </g>
+  <g fill="#1b2927">
+    <path d="M1754 1090 C 1766 1056 1794 1036 1828 1038 C 1862 1040 1884 1064 1892 1090 Z"/>
+  </g>
+
+  <!-- driftwood branch -->
+  <g stroke="#141f1d" stroke-width="14" stroke-linecap="round" fill="none">
+    <path d="M1380 1076 C 1470 1054 1560 1048 1640 1060"/>
+    <path d="M1520 1054 C 1544 1038 1560 1026 1572 1010" stroke-width="9"/>
+  </g>
+
+  <!-- birds -->
+  <g stroke="#1c2b31" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8">
+    <path d="M636 316 c 8 -8 16 -8 24 0 c 8 -8 16 -8 24 0"/>
+    <path d="M712 352 c 6 -6 12 -6 18 0 c 6 -6 12 -6 18 0"/>
+    <path d="M586 372 c 5 -5 10 -5 15 0 c 5 -5 10 -5 15 0"/>
+  </g>
+
+  <!-- atmosphere + finish -->
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+  <rect width="1920" height="1080" filter="url(#grain)" opacity="0.08" style="mix-blend-mode:overlay"/>
+</svg>

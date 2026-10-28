@@ -1,0 +1,25 @@
+# Phase Register — The Last Lighthouse
+
+Status values: `complete` · `ongoing` · `planned` · `partially documented`
+(partially documented = the phase happened and its evidence exists, but some
+historical detail could not be verified — see the phase report for what is
+marked `[TO CONFIRM]`).
+
+| Phase | Scope | Status | Report | Evidence directory |
+|---|---|---|---|---|
+| 1 | Full-scene visual/technical audit of every scene | complete | [phases/PHASE_1_AUDIT.md](phases/PHASE_1_AUDIT.md) | `artifacts/phase1-audit/` |
+| 2A | Town Hall defect fixes (door alignment, vault modal, HUD) | complete (partially documented) | [phases/PHASE_2A_TOWNHALL_FIXES.md](phases/PHASE_2A_TOWNHALL_FIXES.md) | `artifacts/phase2a-fixes/`, `artifacts/town-hall-review/` |
+| 2B | Underground Tunnels original artwork pass | complete | [phases/PHASE_2B_TUNNELS_ART.md](phases/PHASE_2B_TUNNELS_ART.md) | `artifacts/tunnels-upgrade/` |
+| 2C | Observatory original artwork pass + lens polish follow-up | complete | [phases/PHASE_2C_OBSERVATORY_ART.md](phases/PHASE_2C_OBSERVATORY_ART.md) | `artifacts/observatory-upgrade/`, `artifacts/lens-polish/` |
+| 2D | Lighthouse interior original artwork pass | complete | [phases/PHASE_2D_LIGHTHOUSE_ART.md](phases/PHASE_2D_LIGHTHOUSE_ART.md) | `artifacts/lighthouse-upgrade/` |
+| 3 | Next artwork phase (scene not yet chosen) | planned | — | — |
+
+## Pre-documentation history (reconstructed from evidence only)
+
+Before this documentation system existed, the project already contained:
+the game itself (`src/main.js`, `src/audio.js`), the opening cutscene artwork
+pipeline (`scripts/render-cutscene-art.mjs`), the first art generators
+(abandoned house, radio station, town hall), the phase 1 audit and phase 2A
+evidence, and the full Playwright suite. Those phases' reports were written
+afterwards and are marked accordingly; anything that could not be verified
+from surviving files is flagged rather than guessed.

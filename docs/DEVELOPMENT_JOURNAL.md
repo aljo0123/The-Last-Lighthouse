@@ -1,0 +1,19 @@
+# Development Journal — The Last Lighthouse
+
+Chronological index. Detailed evidence for each entry lives in the linked
+phase report and its `artifacts/` directory. Entries marked *(reconstructed)*
+were written from surviving evidence after the fact; unverifiable details are
+flagged in the phase report.
+
+| When | What happened | Where documented |
+|---|---|---|
+| Initial build | Game created: Phaser 4 + Vite, twelve scenes, one file per system (`src/main.js` ~7,960 lines, `src/audio.js`), SVG game assets, opening cutscene pipeline, audio director with NORMAL/LIGHT ambience layers. *(reconstructed)* | [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) |
+| Early art expansion | Pixel-art generators written for the abandoned house, radio station, and town hall; assets under `public/assets/art/{tiles,props}` with `ah-`, `rs-`, `th-` prefixes. *(reconstructed)* | [ART_PIPELINE.md](ART_PIPELINE.md) |
+| Phase 1 | Full audit of every scene: screenshots in both world states plus east/southeast vantages, per-scene child/texture statistics, capture tooling committed beside the screenshots. | [phases/PHASE_1_AUDIT.md](phases/PHASE_1_AUDIT.md) |
+| Phase 2A | Town Hall fixes: doorway trigger alignment, vault combination modal, HUD issues; post-fix audit re-captured. *(partially documented)* | [phases/PHASE_2A_TOWNHALL_FIXES.md](phases/PHASE_2A_TOWNHALL_FIXES.md) |
+| Phase 2B | Underground Tunnels artwork: 19 deterministic PNGs, art layered over collision geometry, tests + before/after evidence. | [phases/PHASE_2B_TUNNELS_ART.md](phases/PHASE_2B_TUNNELS_ART.md) |
+| Post-2B | One-line test hardening: 60s timeout on the multi-boot tunnels test after a verified flake analysis. | [phases/PHASE_2B_TUNNELS_ART.md](phases/PHASE_2B_TUNNELS_ART.md), [TESTING_AND_QUALITY.md](TESTING_AND_QUALITY.md) |
+| Phase 2C | Observatory artwork: 14 assets; telescope lens alignment follow-up (1-line visual fix) verified separately. | [phases/PHASE_2C_OBSERVATORY_ART.md](phases/PHASE_2C_OBSERVATORY_ART.md) |
+| Phase 2D | Lighthouse interior artwork: 15 assets; three layering defects and one crash introduced and fixed during verification; legacy crystal triangle band identified and contained. | [phases/PHASE_2D_LIGHTHOUSE_ART.md](phases/PHASE_2D_LIGHTHOUSE_ART.md) |
+| Documentation phase | Permanent documentation system established (`docs/`), all existing phases written up from evidence, no runtime code changed. | [PHASE_REGISTER.md](PHASE_REGISTER.md) |
+| Phase 3 | Next artwork phase — not started. | — |
