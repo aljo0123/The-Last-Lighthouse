@@ -13,7 +13,8 @@ marked `[TO CONFIRM]`).
 | 2C | Observatory original artwork pass + lens polish follow-up | complete | [phases/PHASE_2C_OBSERVATORY_ART.md](phases/PHASE_2C_OBSERVATORY_ART.md) | `artifacts/observatory-upgrade/`, `artifacts/lens-polish/` |
 | 2D | Lighthouse interior original artwork pass | complete | [phases/PHASE_2D_LIGHTHOUSE_ART.md](phases/PHASE_2D_LIGHTHOUSE_ART.md) | `artifacts/lighthouse-upgrade/` |
 | 2E | Lighthouse Upper lamp-room artwork pass | complete | [phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md](phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md) | `artifacts/lighthouse-upper-upgrade/` |
-| 3 | Next artwork phase (scene not yet chosen) | planned | — | — |
+| 3A | HUD/interface polish: in-game HUD title removed, translucent panel style | complete | [phases/PHASE_3A_HUD_POLISH.md](phases/PHASE_3A_HUD_POLISH.md) | `artifacts/phase3a-hud-polish/` |
+| 3B | Next phase — not started | planned | — | — |
 
 ## Pre-documentation history (reconstructed from evidence only)
 

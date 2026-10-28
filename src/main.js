@@ -980,33 +980,23 @@ function createGameUI(scene) {
       GAME_WIDTH,
       70,
       0x101614,
-      0.9
+      0.55
     )
     .setScrollFactor(0)
     .setDepth(100);
 
-  scene.titleText = scene.add.text(
-    20,
-    15,
-    "THE LAST LIGHTHOUSE",
-    {
-      fontFamily: "Arial",
-      fontSize: "22px",
-      color: "#f1e6c8",
-      fontStyle: "bold"
-    }
-  )
-    .setScrollFactor(0)
-    .setDepth(101);
-
+  // Phase 3A: the HUD no longer repeats the game title — the title screen owns
+  // it. Objective takes the primary left slot; the bar is lighter so the art
+  // above which it hangs stays readable.
   scene.objectiveText = scene.add.text(
     20,
-    48,
+    30,
     "",
     {
       fontFamily: "Arial",
-      fontSize: "14px",
-      color: "#c9d3cc"
+      fontSize: "15px",
+      color: "#e6ead9",
+      fontStyle: "bold"
     }
   )
     .setScrollFactor(0)
@@ -1014,7 +1004,7 @@ function createGameUI(scene) {
 
   scene.worldStateText = scene.add.text(
     GAME_WIDTH / 2,
-    20,
+    30,
     "",
     {
       fontFamily: "Arial",
@@ -1029,7 +1019,7 @@ function createGameUI(scene) {
 
   scene.inventoryText = scene.add.text(
     GAME_WIDTH - 20,
-    20,
+    30,
     "",
     {
       fontFamily: "Arial",
@@ -1042,7 +1032,7 @@ function createGameUI(scene) {
     .setDepth(101);
 
   scene.menuButton = scene.add
-    .text(GAME_WIDTH - 20, 46, "MENU (Esc)", {
+    .text(GAME_WIDTH - 20, 56, "MENU (Esc)", {
       fontFamily: "Arial",
       fontSize: "13px",
       color: "#aebaa9"
@@ -3966,6 +3956,8 @@ class TownHallScene extends Phaser.Scene {
   }
 
   createPuzzleMessage() {
+    // Phase 3A: panels share one translucent sea-glass plate instead of the
+    // solid black blocks that parked flat rectangles over every scene.
     this.puzzleMessage = this.add.text(
       GAME_WIDTH / 2,
       105,
@@ -3974,7 +3966,7 @@ class TownHallScene extends Phaser.Scene {
         fontFamily: "Arial",
         fontSize: "16px",
         color: "#f1e6c8",
-        backgroundColor: "#101614",
+        backgroundColor: "#101614cc",
         padding: { left: 12, right: 12, top: 8, bottom: 8 },
         wordWrap: { width: 760 }
       }
@@ -4634,7 +4626,7 @@ class AbandonedHouseScene extends Phaser.Scene {
         fontFamily: "Arial",
         fontSize: "14px",
         color: "#d9e0d2",
-        backgroundColor: "#0e1412",
+        backgroundColor: "#101614cc",
         padding: {
           left: 14,
           right: 14,
@@ -5857,7 +5849,7 @@ class ForestScene extends Phaser.Scene {
         fontSize: "14px",
         color: "#e6d49a",
         fontStyle: "bold",
-        backgroundColor: "#101614",
+        backgroundColor: "#101614cc",
         padding: { left: 10, right: 10, top: 5, bottom: 5 }
       }
     )
@@ -5986,7 +5978,7 @@ class ForestScene extends Phaser.Scene {
         fontSize: "14px",
         color: "#e6d49a",
         fontStyle: "bold",
-        backgroundColor: "#101614",
+        backgroundColor: "#101614cc",
         padding: { left: 10, right: 10, top: 5, bottom: 5 }
       }
     )
@@ -6781,7 +6773,7 @@ class LighthouseUpperScene extends Phaser.Scene {
         fontFamily: "Arial",
         fontSize: "17px",
         color: "#f1e6c8",
-        backgroundColor: "#101614",
+        backgroundColor: "#101614cc",
         padding: { left: 14, right: 14, top: 10, bottom: 10 },
         wordWrap: { width: 760 },
         align: "center"
@@ -7297,7 +7289,7 @@ class UndergroundTunnelsScene extends Phaser.Scene {
       return { ...mechanism, target, glyph, rim, index };
     });
 
-    this.puzzlePanel = this.add.rectangle(GAME_WIDTH / 2, 435, 760, 72, 0x101614, 0.92)
+    this.puzzlePanel = this.add.rectangle(GAME_WIDTH / 2, 435, 760, 72, 0x101614, 0.72)
       .setScrollFactor(0)
       .setDepth(100);
     this.puzzleTitle = this.add.text(22, 416, "SEALED DOOR SEQUENCE", {
@@ -7937,7 +7929,7 @@ class ResearchStationScene extends Phaser.Scene {
       GAME_WIDTH - 32,
       92,
       0x101715,
-      0.94
+      0.7
     ).setScrollFactor(0).setDepth(95).setVisible(false);
     this.researchFindingText = this.add.text(36, 96, "", {
       fontFamily: "Arial",
@@ -8004,7 +7996,7 @@ class ResearchStationScene extends Phaser.Scene {
       GAME_WIDTH - 24,
       82,
       0x101614,
-      0.94
+      0.72
     ).setScrollFactor(0).setDepth(100);
     this.researchPuzzleTitle = this.add.text(18, 380, "RECEIVER CALIBRATION", {
       fontFamily: "Arial",
@@ -8029,7 +8021,7 @@ class ResearchStationScene extends Phaser.Scene {
       GAME_WIDTH - 24,
       88,
       0x101614,
-      0.94
+      0.72
     ).setScrollFactor(0).setDepth(100);
     this.researchExperimentTitle = this.add.text(18, 286, "CORE RECOVERY EXPERIMENT", {
       fontFamily: "Arial",
@@ -8566,7 +8558,7 @@ class ObservatoryScene extends Phaser.Scene {
       GAME_WIDTH - 32,
       92,
       0x101715,
-      0.94
+      0.7
     ).setScrollFactor(0).setDepth(95).setVisible(false);
     this.discoveryText = this.add.text(36, 96, "", {
       fontFamily: "Arial",
@@ -8582,7 +8574,7 @@ class ObservatoryScene extends Phaser.Scene {
       GAME_WIDTH - 28,
       92,
       0x101614,
-      0.94
+      0.72
     ).setScrollFactor(0).setDepth(100);
     this.mysteryPuzzleTitle = this.add.text(18, 376, "MERIDIAN ALIGNMENT", {
       fontFamily: "Arial",

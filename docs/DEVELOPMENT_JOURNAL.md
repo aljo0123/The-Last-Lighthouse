@@ -19,4 +19,5 @@ flagged in the phase report.
 | Screenshot audit | Every evidence directory verified against doc claims; Phase 2C after-set found missing (marked, not recreated); Phase 1 `audit-report.md` also missing. | [phases/PHASE_2C_OBSERVATORY_ART.md](phases/PHASE_2C_OBSERVATORY_ART.md), [PORTFOLIO_EVIDENCE.md](PORTFOLIO_EVIDENCE.md) |
 | Visual case study | `docs/VISUAL_DEVELOPMENT_CASE_STUDY.md` created: chronological before/after for Phases 1–2D from actual captures. | [VISUAL_DEVELOPMENT_CASE_STUDY.md](VISUAL_DEVELOPMENT_CASE_STUDY.md) |
 | Phase 2E | Lighthouse Upper lamp-room artwork: 13 assets; loader-rejected PNGs (CRC bug) caught by probe and fixed; layering and decal placement verified in captures. Tests: lighthouse 2 passed, regressions+audio 11 passed. | [phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md](phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md) |
-| Phase 3 | Next artwork phase — not started. | — |
+| Phase 3A | HUD polish: in-game HUD title removed (title screen keeps it), objective promoted, top bar lightened, nine dialogue/puzzle panels moved to a restrained translucent plate style; story-ending + vault modals deliberately left opaque. Tests: 46 passed across six suites. | [phases/PHASE_3A_HUD_POLISH.md](phases/PHASE_3A_HUD_POLISH.md) |
+| Phase 3B | Next phase — not started. | — |
