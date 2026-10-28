@@ -34,6 +34,8 @@ depends on them.
 | Lens polish | `game.spec.js --grep "Observatory\|observatory"` | 4 passed (1.2m) |
 | Phase 2D | `game.spec.js --grep "ighthouse"` | 2 passed (1.3m) |
 | Phase 2D | `gameplay-regressions.spec.js` + `audio.spec.js` | 14 passed (4.0m) |
+| Phase 2E | `game.spec.js --grep "ighthouse"` | 2 passed (29.0s + 6.6s) |
+| Phase 2E | `gameplay-regressions.spec.js` + `audio.spec.js` | 11 passed |
 | Test-fix phase | `game.spec.js --grep tunnel` (default timeout, after adding `test.setTimeout(60_000)`) | 3 passed (25.7s) |
 
 ## Known issues / flaky history
@@ -55,14 +57,17 @@ depends on them.
 ## Build verification
 
 `npm run build` is part of every phase's gate. Recorded results: Phase 2B
-5.98 s, Phase 2C 1.68 s, Phase 2D 1.03–3.69 s (final), all clean. The
-production-build suite additionally proves the built bundle is playable from
-the title screen with cheats hidden.
+5.98 s, Phase 2C 1.68 s, Phase 2D 1.03–3.69 s (final), Phase 2E 1.43 s, all
+clean. The production-build suite additionally proves the built bundle is
+playable from the title screen with cheats hidden.
 
 ## Quality practices in place
 
 - Every scene art pass keeps a rectangle-fallback path, so a missing texture
   cannot hard-crash a scene (verified by design and by all suites passing).
+- Phase 2E addition: a corrupted CRC table in a new generator produced PNGs
+  Phaser *silently rejected* — the fallback path masked it. Live probing of
+  `textures.exists()` is now part of the art-pass verification routine.
 - Screenshot evidence is captured against the **production dist** (port 4175
   via `scripts/serve-dist.mjs`), not the dev server.
 - Capture scripts check and report `pageerror`/console errors; every recorded

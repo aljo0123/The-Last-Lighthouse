@@ -48,3 +48,7 @@ debug.log
 .tmp_edit*.txt
 .tmp_state*.json
 .tmp_add.txt
+
+probe-out.txt
+test-run*.txt
+capture-log.txt

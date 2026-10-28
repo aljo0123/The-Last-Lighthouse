@@ -12,9 +12,10 @@ narrative.
 | 1 | Built a complete browser game in Phaser + Vite | `src/main.js` (12 scenes, ~7,960 lines), `src/audio.js`, `package.json`, playable production bundle via `npm run build` |
 | 2 | Implemented a two-state world (NORMAL/LIGHT) affecting puzzles, audio, and visuals | `WORLD_STATES` + `toggleLightShift` (main.js:30, 205), per-scene `apply*WorldState()` methods, `src/audio.js` state mixing |
 | 3 | Designed an original multi-scene narrative and puzzle chain | Scene gating code (e.g. main.js:6675, 8232), `showEndingReview` (main.js:5283), opening narration (main.js:38) |
-| 4 | Created 100+ original pixel-art assets via reproducible code | `scripts/generate-*.mjs` (7 generators), `public/assets/art/tiles` (17 files), `public/assets/art/props` (89 files); rerun any script for byte-identical output |
+| 4 | Created 100+ original pixel-art assets via reproducible code | `scripts/generate-*.mjs` (7 generators incl. `generate-lighthouse-upper-art.mjs`), `public/assets/art/tiles` (19 files), `public/assets/art/props` (102 files); rerun any script for byte-identical output |
 | 5 | Wrote a custom PNG encoder (no image libraries) | `scripts/generate-tunnels-art.mjs` lines 1–100 (CRC32, IHDR/IDAT/IEND assembly) |
-| 6 | Preserved gameplay while replacing all scene artwork | Zero-alpha collision rects + fallback branches; suites passing: 28/28 (2C), 14/14 + 2/2 (2D), tunnels 3/3 after fix |
+| 6 | Preserved gameplay while replacing all scene artwork | Zero-alpha collision rects + fallback branches; suites passing: 28/28 (2C), 14/14 + 2/2 (2D), 2/2 + 11/11 (2E), tunnels 3/3 after fix |
+| 6b | Established a version-controlled baseline for the portfolio | Git initialized post-2D (commit `a5e8aa2`); screenshot-evidence audit recorded in `docs/README.md`; case study in `docs/VISUAL_DEVELOPMENT_CASE_STUDY.md` |
 | 7 | Diagnosed a visual-only defect to its root cause with a live probe | `artifacts/lighthouse-upgrade/probe-band.mjs` output → crystal triangle ~7.4M px width → one-line containment |
 | 8 | Root-caused a flaky test by measurement, then fixed it minimally | Probe JSON: 8,154 ms pass; 3-run table in `docs/TESTING_AND_QUALITY.md`; fix is one line at `tests/e2e/game.spec.js:360` |
 | 9 | Maintained regression test coverage across an art overhaul | `tests/e2e/gameplay-regressions.spec.js` (8 tests), `tests/e2e/audio.spec.js`, `production-build.spec.js` (4 tests) |
@@ -33,6 +34,7 @@ narrative.
 - `artifacts/observatory-upgrade/` — ⚠️ **evidence gap:** only `capture-observatory.mjs` exists; the 10 Phase 2C "after" screenshots do not (verified during the screenshot audit, not recreated). Use `lens-polish/` as the current-state Observatory set.
 - `artifacts/lens-polish/` — 10 screenshots (lens alignment "after").
 - `artifacts/lighthouse-upgrade/` — `capture-lighthouse.mjs`, `probe-band.mjs`, 10 screenshots.
+- `artifacts/lighthouse-upper-upgrade/` — `capture-lighthouse-upper.mjs`, `probe-scene.mjs`, 10 screenshots (Phase 2E: NORMAL/LIGHT × 5 vantages; captured against the production dist).
 
 ## Honest boundaries for portfolio use
 

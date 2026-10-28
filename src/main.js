@@ -2071,7 +2071,9 @@ class BootScene extends Phaser.Scene {
     // brass-and-crystal fixtures of the keeper's chamber.
     [
       "tile-lighthouse-floor",
-      "tile-lighthouse-wall"
+      "tile-lighthouse-wall",
+      "tile-lighthouse-upper-floor",
+      "tile-lighthouse-upper-wall"
     ].forEach((key) =>
       this.load.image(key, `${ASSET_BASE}assets/art/tiles/${key}.png`)
     );
@@ -2088,7 +2090,18 @@ class BootScene extends Phaser.Scene {
       "lh-rope-coil",
       "lh-wall-lamp",
       "lh-hanging-rope",
-      "lh-salt-stain"
+      "lh-salt-stain",
+      "lu-lantern-core",
+      "lu-storm-pane",
+      "lu-keeper-journal",
+      "lu-barometer",
+      "lu-chart-drawer",
+      "lu-rain-barrel",
+      "lu-signal-flags",
+      "lu-sea-spray",
+      "lu-rope-coil",
+      "lu-lamp-glow",
+      "lu-moon-veil"
     ].forEach((key) =>
       this.load.image(key, `${ASSET_BASE}assets/art/props/${key}.png`)
     );
@@ -6611,12 +6624,43 @@ class LighthouseUpperScene extends Phaser.Scene {
 
     this.physics.world.setBounds(0, 0, GAME_WIDTH, GAME_HEIGHT);
 
-    this.add.rectangle(480, 270, GAME_WIDTH, GAME_HEIGHT, 0x161e1d);
-    this.add.rectangle(480, 270, 860, 460, 0x4a4438);
+    // Decorative placeholder fills kept exactly as before; art layers sit
+    // above them and tint with the world state (Phase 2E). The floor fill
+    // drops to depth -9 so the deck tileSprite at -8 renders above it —
+    // the Phase 2D lesson (wall art under the floor layer).
+    this.add.rectangle(480, 270, GAME_WIDTH, GAME_HEIGHT, 0x161e1d)
+      .setDepth(-10);
+    this.add.rectangle(480, 270, 860, 460, 0x4a4438)
+      .setDepth(-9);
 
+    const plankLines = [];
     for (let y = 80; y <= 460; y += 34) {
-      this.add.line(0, 0, 55, y, 905, y, 0x74654e, 0.28)
-        .setLineWidth(2);
+      plankLines.push(
+        this.add.line(0, 0, 55, y, 905, y, 0x74654e, 0.28)
+          .setLineWidth(2)
+          .setDepth(-1)
+      );
+    }
+
+    // Lamp-room deck and wall cladding (Phase 2E art pass), layered above
+    // the placeholder fills with the original rectangle rendering as the
+    // fallback when a texture is missing.
+    if (this.textures.exists("tile-lighthouse-upper-floor")) {
+      this.floorArt = this.add.tileSprite(480, 270, 860, 460, "tile-lighthouse-upper-floor")
+        .setDepth(-8);
+      // The placeholder plank lines would stripe the deck art; hide them
+      // only when the art loaded (fallback path keeps them).
+      plankLines.forEach((line) => line.setVisible(false));
+    }
+    if (this.textures.exists("tile-lighthouse-upper-wall")) {
+      // Cladding over the top band and side piers, above the solids but
+      // below props/player.
+      this.wallArtTop = this.add.tileSprite(480, 45, 840, 50, "tile-lighthouse-upper-wall")
+        .setDepth(0.5);
+      this.wallArtLeft = this.add.tileSprite(55, 270, 50, 450, "tile-lighthouse-upper-wall")
+        .setDepth(0.5);
+      this.wallArtRight = this.add.tileSprite(905, 270, 50, 450, "tile-lighthouse-upper-wall")
+        .setDepth(0.5);
     }
 
     this.createSolidRectangle(480, 45, 840, 50, 0x5b594f);
@@ -6626,12 +6670,13 @@ class LighthouseUpperScene extends Phaser.Scene {
     this.createSolidRectangle(530, 490, 740, 50, 0x5b594f);
 
     // The window frames a distant island and forest silhouette.
-    this.add.rectangle(520, 140, 372, 166, 0x342c23);
-    this.add.rectangle(520, 140, 340, 136, 0x243b47);
-    this.add.circle(630, 105, 22, 0xd7c997, 0.78);
-    this.add.ellipse(515, 183, 300, 42, 0x23342f);
-    this.add.ellipse(480, 178, 110, 30, 0x1b3028);
-    this.add.ellipse(590, 176, 100, 26, 0x1b3028);
+    const windowArt = this.add.rectangle(520, 140, 372, 166, 0x342c23);
+    windowArt.setDepth(-6);
+    this.add.rectangle(520, 140, 340, 136, 0x243b47).setDepth(-6);
+    this.add.circle(630, 105, 22, 0xd7c997, 0.78).setDepth(-6);
+    this.add.ellipse(515, 183, 300, 42, 0x23342f).setDepth(-6);
+    this.add.ellipse(480, 178, 110, 30, 0x1b3028).setDepth(-6);
+    this.add.ellipse(590, 176, 100, 26, 0x1b3028).setDepth(-6);
 
     [445, 470, 495, 535, 565, 595].forEach((x, index) => {
       const height = 25 + (index % 3) * 9;
@@ -6643,32 +6688,60 @@ class LighthouseUpperScene extends Phaser.Scene {
         x + 11,
         157 + height,
         0x17271f
-      );
+      ).setDepth(-6);
     });
 
-    this.add.rectangle(520, 56, 18, 130, 0x806a49);
-    this.add.rectangle(350, 140, 14, 150, 0x806a49);
-    this.add.rectangle(690, 140, 14, 150, 0x806a49);
-    this.add.rectangle(520, 225, 354, 14, 0x806a49);
+    this.add.rectangle(520, 56, 18, 130, 0x806a49).setDepth(-6);
+    this.add.rectangle(350, 140, 14, 150, 0x806a49).setDepth(-6);
+    this.add.rectangle(690, 140, 14, 150, 0x806a49).setDepth(-6);
+    this.add.rectangle(520, 225, 354, 14, 0x806a49).setDepth(-6);
 
     this.createSolidRectangle(265, 345, 92, 90, 0x584c3c);
     this.createSolidRectangle(760, 350, 82, 100, 0x554938);
-    this.add.rectangle(265, 308, 96, 12, 0x786346);
-    this.add.rectangle(760, 307, 86, 12, 0x786346);
+    this.add.rectangle(265, 308, 96, 12, 0x786346).setDepth(1);
+    this.add.rectangle(760, 307, 86, 12, 0x786346).setDepth(1);
 
     this.createSolidRectangle(535, 355, 160, 62, 0x544735);
-    this.add.rectangle(535, 321, 172, 14, 0x7a6648);
+    this.add.rectangle(535, 321, 172, 14, 0x7a6648).setDepth(1);
     this.journal = this.add.rectangle(525, 308, 42, 10, 0xb6a47d);
     this.add.line(0, 0, 510, 307, 540, 307, 0x665b48)
-      .setLineWidth(2);
+      .setLineWidth(2)
+      .setDepth(1);
+
+    // Keeper's journal on its reading stand — art replaces the placeholder
+    // rectangle visual, which stays in place as the interaction target
+    // (hidden behind the art at the same position).
+    const journalArt = addArtSprite(this, "lu-keeper-journal", 525, 310, 88, 56, 2);
+    if (journalArt) {
+      this.journal.setAlpha(0);
+    }
 
     this.add.circle(170, 145, 28, 0xb0925d, 0.35);
     this.add.circle(170, 145, 7, 0xd8be81, 0.8);
     this.add.rectangle(845, 176, 34, 58, 0x4d473d);
     this.add.rectangle(845, 141, 30, 12, 0x806a49);
 
+    // Wall dressing and lamp-room fixtures (Phase 2E art pass). None of
+    // these carry physics bodies — the solids above are unchanged.
+    addArtSprite(this, "lu-barometer", 170, 150, 44, 72, 2);
+    addArtSprite(this, "lu-chart-drawer", 265, 355, 96, 72, 1);
+    addArtSprite(this, "lu-rain-barrel", 845, 385, 64, 76, 1);
+    addArtSprite(this, "lu-signal-flags", 255, 130, 52, 60, 2);
+    addArtSprite(this, "lu-storm-pane", 790, 150, 72, 96, 2);
+    addArtSprite(this, "lu-rope-coil", 130, 470, 56, 40, 2);
+    addArtSprite(this, "lu-sea-spray", 400, 470, 90, 56, -6);
+    addArtSprite(this, "lu-sea-spray", 720, 250, 80, 50, -6);
+
     this.exitDoor = this.add.rectangle(130, 490, 56, 16, 0x33261c);
     this.add.circle(148, 490, 3, 0xd4ac62);
+
+    // Lantern assembly — the room's centrepiece. Glow decal sits behind,
+    // core in front, drawn above the placeholder rectangles. The moon-veil
+    // sits inside the window opening (its salt-cloud sky), not floating
+    // over the wall.
+    addArtSprite(this, "lu-lamp-glow", 520, 170, 160, 160, -5);
+    addArtSprite(this, "lu-lantern-core", 520, 170, 120, 150, 3);
+    addArtSprite(this, "lu-moon-veil", 520, 140, 340, 136, -5);
 
     this.player = createPlayer(this, 135, 430);
     this.solidObjects.forEach((solid) => {
@@ -6746,7 +6819,21 @@ class LighthouseUpperScene extends Phaser.Scene {
     });
 
     audioDirector.setGameplayAmbience("lighthouse-upper");
+    this.applyUpperWorldState();
     fadeInSceneOnArrival(this);
+  }
+
+  // Phase 2E: keep the NORMAL/LIGHT distinction readable over the new art by
+  // tinting the art layers in the same spirit as the Lighthouse scene below
+  // (DECISION_LOG D8) — cool sea-glass in NORMAL, warm lantern amber in
+  // LIGHT. Fill recolors and gameplay behavior are untouched.
+  applyUpperWorldState() {
+    const state = worldState.current;
+    const tint = state === WORLD_STATES.LIGHT ? 0xffe2ac : 0x9fb4ae;
+    this.floorArt?.setTint(tint);
+    this.wallArtTop?.setTint(tint);
+    this.wallArtLeft?.setTint(tint);
+    this.wallArtRight?.setTint(tint);
   }
 
   update() {

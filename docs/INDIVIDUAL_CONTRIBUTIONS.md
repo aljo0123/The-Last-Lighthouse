@@ -75,11 +75,11 @@ output were used for the generated sets.
 | Skill | Evidence |
 |---|---|
 | Systems design | World-state architecture, scene gating, interaction system (main.js) |
-| Debugging discipline | Probe-based identification of the crystal-triangle band; timeout flake root-cause analysis |
-| Original digital art | 6 generators, 100+ assets, `docs/ART_PIPELINE.md` |
+| Debugging discipline | Probe-based identification of the crystal-triangle band; timeout flake root-cause analysis; Phase 2E CRC/loader-failure diagnosis |
+| Original digital art | 7 generators, 110+ assets, `docs/ART_PIPELINE.md` |
 | Test engineering | Playwright suites, production-build verification, timeout hardening without assertion changes |
 | Technical writing | This documentation system, phase reports |
-| Process management | Incremental phases, evidence preservation rules, verification gates |
+| Process management | Incremental phases, evidence preservation rules, verification gates, Git baseline + screenshot audit |
 
 ## Items for the owner to confirm or complete
 

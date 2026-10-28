@@ -15,5 +15,8 @@ flagged in the phase report.
 | Post-2B | One-line test hardening: 60s timeout on the multi-boot tunnels test after a verified flake analysis. | [phases/PHASE_2B_TUNNELS_ART.md](phases/PHASE_2B_TUNNELS_ART.md), [TESTING_AND_QUALITY.md](TESTING_AND_QUALITY.md) |
 | Phase 2C | Observatory artwork: 14 assets; telescope lens alignment follow-up (1-line visual fix) verified separately. | [phases/PHASE_2C_OBSERVATORY_ART.md](phases/PHASE_2C_OBSERVATORY_ART.md) |
 | Phase 2D | Lighthouse interior artwork: 15 assets; three layering defects and one crash introduced and fixed during verification; legacy crystal triangle band identified and contained. | [phases/PHASE_2D_LIGHTHOUSE_ART.md](phases/PHASE_2D_LIGHTHOUSE_ART.md) |
-| Documentation phase | Permanent documentation system established (`docs/`), all existing phases written up from evidence, no runtime code changed. | [PHASE_REGISTER.md](PHASE_REGISTER.md) |
+| Git baseline | Repository initialized after 2D; `.gitignore` hardened for root session clutter; initial commit `a5e8aa2` (pre-2D state, no remote). | [README.md](README.md) |
+| Screenshot audit | Every evidence directory verified against doc claims; Phase 2C after-set found missing (marked, not recreated); Phase 1 `audit-report.md` also missing. | [phases/PHASE_2C_OBSERVATORY_ART.md](phases/PHASE_2C_OBSERVATORY_ART.md), [PORTFOLIO_EVIDENCE.md](PORTFOLIO_EVIDENCE.md) |
+| Visual case study | `docs/VISUAL_DEVELOPMENT_CASE_STUDY.md` created: chronological before/after for Phases 1–2D from actual captures. | [VISUAL_DEVELOPMENT_CASE_STUDY.md](VISUAL_DEVELOPMENT_CASE_STUDY.md) |
+| Phase 2E | Lighthouse Upper lamp-room artwork: 13 assets; loader-rejected PNGs (CRC bug) caught by probe and fixed; layering and decal placement verified in captures. Tests: lighthouse 2 passed, regressions+audio 11 passed. | [phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md](phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md) |
 | Phase 3 | Next artwork phase — not started. | — |

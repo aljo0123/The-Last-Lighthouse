@@ -12,6 +12,7 @@ marked `[TO CONFIRM]`).
 | 2B | Underground Tunnels original artwork pass | complete | [phases/PHASE_2B_TUNNELS_ART.md](phases/PHASE_2B_TUNNELS_ART.md) | `artifacts/tunnels-upgrade/` |
 | 2C | Observatory original artwork pass + lens polish follow-up | complete | [phases/PHASE_2C_OBSERVATORY_ART.md](phases/PHASE_2C_OBSERVATORY_ART.md) | `artifacts/observatory-upgrade/`, `artifacts/lens-polish/` |
 | 2D | Lighthouse interior original artwork pass | complete | [phases/PHASE_2D_LIGHTHOUSE_ART.md](phases/PHASE_2D_LIGHTHOUSE_ART.md) | `artifacts/lighthouse-upgrade/` |
+| 2E | Lighthouse Upper lamp-room artwork pass | complete | [phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md](phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md) | `artifacts/lighthouse-upper-upgrade/` |
 | 3 | Next artwork phase (scene not yet chosen) | planned | — | — |
 
 ## Pre-documentation history (reconstructed from evidence only)

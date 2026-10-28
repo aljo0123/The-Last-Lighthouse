@@ -62,6 +62,7 @@ Verified during the Git-baseline work, against every `artifacts/` directory:
 | `observatory-upgrade/` | ⚠️ 1 (capture script only) | 11 | ❌ **10 screenshots missing** |
 | `lens-polish/` | 10 | 10 | ✅ complete |
 | `lighthouse-upgrade/` | 12 | 12 | ✅ complete |
+| `lighthouse-upper-upgrade/` | 12 (10 PNG + capture + probe scripts) | 12 | ✅ complete (created during Phase 2E) |
 
 Caveat: the tunnels probe JSONs (`probe-test.json`, `probe-test2.json`)
 referenced in [PORTFOLIO_EVIDENCE.md](PORTFOLIO_EVIDENCE.md) are at the repo

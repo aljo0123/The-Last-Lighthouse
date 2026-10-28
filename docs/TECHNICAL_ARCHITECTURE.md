@@ -60,21 +60,23 @@ max; arcade physics, no debug.
   in production only with an explicit `?dev=1` (main.js:8-15). These are test
   infrastructure and are deliberately retained.
 
-## Rendering depth conventions used by the art passes
+| Rendering depth conventions used by the art passes
 
 - Ground fills: `-9`; pattern layer above them: `-8` (tunnels) / `+0.1`
-  over the floor rect (lighthouse); wall art: `+0.2` above floor (lighthouse).
+  over the floor rect (lighthouse); wall art: `+0.2` above floor
+  (lighthouse) / `+0.5` over pier solids (lamp room). Floor fill sits at
+  `-9` in the lamp room so the deck tileSprite at `-8` renders above it.
 - Props sit at 2–6; player and interactive glows above.
 - `addArtSprite(scene, key, x, y, w, h, depth)` (main.js:224) returns `null`
-  when the texture is missing — every art layer added in Phases 2B–2D has a
+  when the texture is missing — every art layer added in Phases 2B–2E has a
   fallback branch that restores the original rectangle rendering.
 
 ## Asset loading
 
 All art PNGs are loaded in `BootScene.preload()` (main.js:1902+) by prefix
-groups (`ah-`, `rs-`, `th-`, `tu-`, `ob-`, `lh-`, tiles `tile-*`), resolved
-against `ASSET_BASE` so a build served from a nested path (`/game/`) works —
-which is exactly how the production-build test serves it.
+groups (`ah-`, `rs-`, `th-`, `tu-`, `ob-`, `lh-`, `lu-`, tiles `tile-*`),
+resolved against `ASSET_BASE` so a build served from a nested path (`/game/`)
+works — which is exactly how the production-build test serves it.
 
 ## Notable implementation decisions (details in DECISION_LOG.md)
 

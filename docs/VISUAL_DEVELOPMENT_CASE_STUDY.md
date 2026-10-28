@@ -178,16 +178,45 @@ a briefly-added physics body) were caught and fixed before delivery.
 
 ## Phase 2E — Lighthouse Upper artwork
 
-**Status:** this phase had not started at the time the Git baseline and this
-case study were created. Its report will be
-[phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md](phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md)
-with evidence in `artifacts/lighthouse-upper-upgrade/`; this section is
-completed when that phase closes. The pre-art baseline already exists:
+**Original problem.** The lamp room was flat placeholder rectangles: a bare
+room color block, ruled plank lines, a plain window opening, box furniture
+and a strip-shaped journal.
+
+**Before** (`artifacts/phase1-audit/`):
 
 | | |
 |---|---|
 | ![Lighthouse Upper before, NORMAL](../artifacts/phase1-audit/LighthouseUpperScene-normal.png) | ![Lighthouse Upper before, LIGHT](../artifacts/phase1-audit/LighthouseUpperScene-light.png) |
 | *Before — NORMAL* | *Before — LIGHT* |
+
+**After** (`artifacts/lighthouse-upper-upgrade/`):
+
+| | |
+|---|---|
+| ![Lighthouse Upper after, NORMAL, center](../artifacts/lighthouse-upper-upgrade/lighthouse-upper-NORMAL-center.png) | ![Lighthouse Upper after, LIGHT, center](../artifacts/lighthouse-upper-upgrade/lighthouse-upper-LIGHT-center.png) |
+| *After — lantern room, NORMAL* | *After — lantern room, LIGHT* |
+| ![Lighthouse Upper after, NORMAL, journal](../artifacts/lighthouse-upper-upgrade/lighthouse-upper-NORMAL-journal.png) | ![Lighthouse Upper after, LIGHT, lantern](../artifacts/lighthouse-upper-upgrade/lighthouse-upper-LIGHT-lantern.png) |
+| *After — keeper's journal, NORMAL* | *After — lantern core, LIGHT* |
+
+**Visual/technical changes.** 13 assets from
+`scripts/generate-lighthouse-upper-art.mjs`: salt-bleached deck boards, pale
+cladding, the lantern assembly (brass column, crystalline lamp ring, crown),
+storm-glass panes, the keeper's journal on its reading stand, barometer,
+chart cabinet, rain barrel, signal pennants, spray streaks and a moon-veil
+behind the window glass. Floor/wall art is tinted per world state — the
+NORMAL/LIGHT distinction stays readable (DECISION_LOG D8).
+
+**Debugging story worth highlighting.** The first generation run produced
+PNGs Phaser silently rejected (a divergent CRC-table loop in the new
+generator); the scenes degraded to placeholders exactly as the fallback
+design intends. A live probe (`probe-scene.mjs`) reporting
+`textures.exists()` caught it — the fix restored the proven encoder loop,
+and the loader errors disappeared. The familiar layering trap (tiles under
+the floor fill) was then fixed proactively, with captures verifying each
+step.
+
+**Build/tests (recorded):** build ✓ 1.43 s; `--grep "ighthouse"` 2 passed
+(29.0 s + 6.6 s); regressions + audio 11 passed.
 
 ---
 
@@ -199,4 +228,5 @@ completed when that phase closes. The pre-art baseline already exists:
   (`observatory-upgrade/`) and the Phase 1 `audit-report.md`. The tunnels
   probe JSONs referenced in some docs live at the repo root (session
   scratch) rather than in `tunnels-upgrade/`.
-- Git baseline: commit `a5e8aa2` (no remote; never pushed).
+- Git baseline: commit `a5e8aa2` (no remote; never pushed). Phase 2E and
+  documentation updates are committed after it.
