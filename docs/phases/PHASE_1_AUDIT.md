@@ -54,7 +54,10 @@ Not recorded at the time. *(Not verifiable — no logs survive.)*
 - `artifacts/phase1-audit/` — 45 files. Key examples:
   `UndergroundTunnelsScene-normal.png`, `ObservatoryScene-normal.png`,
   `LighthouseScene-normal.png`, `TownHallScene-light.png`,
-  `00-TitleScene-boot.png`, `99-OpeningCutsceneScene.png`, `audit-report.md`.
+  `00-TitleScene-boot.png`, `99-OpeningCutsceneScene.png`.
+  *(Audit note: an `audit-report.md` was mentioned in this report at
+  documentation time but is **not present** in the directory — verified
+  during the screenshot-evidence audit; not recreated.)*
 
 ## Defects discovered
 

@@ -58,8 +58,15 @@ objectives, camera/HUD; other scenes untouched.
 ## Screenshots
 
 - **Before:** `artifacts/phase1-audit/ObservatoryScene-{normal,light}.png`
-- **After:** `artifacts/observatory-upgrade/observatory-{NORMAL,LIGHT}-{west-entry,telescope,meridian-rings,chart-gallery,deep-corner}.png`
-  (10 files, captured, both states inspected; no page errors).
+- **After:** ⚠️ `artifacts/observatory-upgrade/` contains only the capture
+  script (`capture-observatory.mjs`); the 10 screenshots named here at
+  documentation time are **not present** on disk (verified during the
+  screenshot-evidence audit; not recreated, per the no-fabrication rule).
+  Current-state Observatory captures exist as the *lens-polish* after-set:
+  `artifacts/lens-polish/observatory-{NORMAL,LIGHT}-{west-entry,telescope,meridian-rings,chart-gallery,deep-corner}.png`
+  — which therefore serves as the surviving visual record of the completed
+  artwork pass (it was taken after the lens fix, which itself came after this
+  pass).
 
 ## Follow-up: telescope lens alignment (separate approved task)
 
@@ -72,9 +79,13 @@ objectives, camera/HUD; other scenes untouched.
   (1079, 657) r=13 with a derivation comment. Only position/radius changed;
   `setFillStyle` recolor path untouched.
 - **Verification:** build ✓ (2.46s); `--grep "Observatory|observatory"` →
-  4 passed (1.2m); 10 fresh captures in `artifacts/lens-polish/` (the "after"
-  set; the Phase 2C set is the "before"), visually inspected — glow sits on
-  the eyepiece; LIGHT recolor still driven by `applyObservatoryWorldState`.
+  4 passed (1.2m); 10 fresh captures in `artifacts/lens-polish/`. **Note
+  (from the later screenshot-evidence audit):** this lens-polish set is also
+  the only surviving "after" capture record for the Phase 2C artwork pass
+  itself — the observatory-upgrade screenshots were verified missing, so the
+  report's Screenshots section has been amended rather than the history being
+  recreated. Glow sits on the eyepiece; LIGHT recolor still driven by
+  `applyObservatoryWorldState`.
 
 ## Defects and resolutions
 

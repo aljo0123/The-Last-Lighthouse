@@ -17,6 +17,7 @@ exists in this repository.
 | [DECISION_LOG.md](DECISION_LOG.md) | Design/engineering decisions, alternatives, rationale |
 | [INDIVIDUAL_CONTRIBUTIONS.md](INDIVIDUAL_CONTRIBUTIONS.md) | Evidence-based record of individual contribution |
 | [PORTFOLIO_EVIDENCE.md](PORTFOLIO_EVIDENCE.md) | Claim → evidence map (files, screenshots, tests) |
+| [VISUAL_DEVELOPMENT_CASE_STUDY.md](VISUAL_DEVELOPMENT_CASE_STUDY.md) | Screenshot-driven chronology of the visual overhaul |
 | [phases/](phases/) | One detailed report per phase |
 
 ## Rules followed by this documentation system
@@ -38,19 +39,44 @@ exists in this repository.
 | `artifacts/phase1-audit/` | 45 files: full-scene audit screenshots (NORMAL/LIGHT/east/southeast), capture scripts (`capture-all.mjs`, `capture-boot.mjs`, `probe-scene.mjs`, `debug-start.mjs`) |
 | `artifacts/phase2a-fixes/` | 31 files: post-fix audit screenshots incl. `TownHallScene-combination-modal.png` |
 | `artifacts/town-hall-review/` | 3 Town Hall review captures |
-| `artifacts/tunnels-upgrade/` | Capture script + 10 before/after screenshots (NORMAL/LIGHT × 5 locations) |
-| `artifacts/observatory-upgrade/` | Capture script + 10 screenshots (NORMAL/LIGHT × 5 locations) |
-| `artifacts/lens-polish/` | 10 post-lens-alignment Observatory screenshots (the "after" set for the lens polish) |
+| `artifacts/tunnels-upgrade/` | Capture script + 10 before/after screenshots (NORMAL/LIGHT × 5 locations; probe JSONs live at repo root, not here) |
+| `artifacts/observatory-upgrade/` | ⚠️ Capture script only — the 10 Phase 2C "after" screenshots named in [phases/PHASE_2C_OBSERVATORY_ART.md](phases/PHASE_2C_OBSERVATORY_ART.md) are **not present** (verified during the screenshot-evidence audit; not recreated) |
+| `artifacts/lens-polish/` | 10 post-lens-alignment Observatory screenshots (NORMAL/LIGHT × 5 locations) — also the surviving after-set for the Phase 2C artwork pass itself |
 | `artifacts/lighthouse-upgrade/` | Capture script, band-probe script, 10 screenshots (NORMAL/LIGHT × 5 locations) |
 
 Note: the `lens-polish/` directory contains the *after* captures for the
-telescope lens alignment; the *before* set is the Phase 2C set in
-`observatory-upgrade/`. Both are preserved.
+telescope lens alignment. Because the Phase 2C "after" set is missing, the
+available before/after pairing for the Observatory artwork pass is
+phase1-audit (before) → lens-polish (after).
+
+## Screenshot-evidence audit (Git baseline session)
+
+Verified during the Git-baseline work, against every `artifacts/` directory:
+
+| Directory | Files on disk | Docs claim | Verdict |
+|---|---|---|---|
+| `phase1-audit/` | 45 | 45 | ✅ complete |
+| `phase2a-fixes/` | 31 | 31 | ✅ complete |
+| `town-hall-review/` | 3 | 3 | ✅ complete |
+| `tunnels-upgrade/` | 11 (10 PNG + capture script) | 10 + script | ✅ complete (probe JSONs live at repo root, not here — see caveat) |
+| `observatory-upgrade/` | ⚠️ 1 (capture script only) | 11 | ❌ **10 screenshots missing** |
+| `lens-polish/` | 10 | 10 | ✅ complete |
+| `lighthouse-upgrade/` | 12 | 12 | ✅ complete |
+
+Caveat: the tunnels probe JSONs (`probe-test.json`, `probe-test2.json`)
+referenced in [PORTFOLIO_EVIDENCE.md](PORTFOLIO_EVIDENCE.md) are at the repo
+root (session scratch, git-ignored), not inside `tunnels-upgrade/`. The
+directory-mismatch on `observatory-upgrade/` is **not** repairable from
+surviving files — no attempt was made to recreate historical screenshots.
 
 ## Version-control caveat
 
-The project directory currently has **no Git repository** (verified:
-`Test-Path .git` → `False`). Historical diffs and precise dates before the
-documentation's creation cannot be reconstructed from VCS. Where a date or
-pre-change state could not be verified, the phase reports say so explicitly
-rather than inventing it.
+The project had **no Git repository** for its entire history up to and
+including Phase 2D (verified: `Test-Path .git` → `False`). Historical diffs
+and precise dates before the documentation's creation cannot be reconstructed
+from VCS. Where a date or pre-change state could not be verified, the phase
+reports say so explicitly rather than inventing it.
+
+A Git baseline was established after the screenshot-evidence audit
+(commit `a5e8aa2`, "Initial commit: phase 1 audit + phase 2a-2d development
+state"); all subsequent phases have version-controlled history.

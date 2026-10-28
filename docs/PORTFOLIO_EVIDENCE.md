@@ -19,19 +19,19 @@ narrative.
 | 8 | Root-caused a flaky test by measurement, then fixed it minimally | Probe JSON: 8,154 ms pass; 3-run table in `docs/TESTING_AND_QUALITY.md`; fix is one line at `tests/e2e/game.spec.js:360` |
 | 9 | Maintained regression test coverage across an art overhaul | `tests/e2e/gameplay-regressions.spec.js` (8 tests), `tests/e2e/audio.spec.js`, `production-build.spec.js` (4 tests) |
 | 10 | Verified the production build is self-contained and cheat-free | `production-build.spec.js` passing; nested-path serving (`/game/`), `?dev=1` gating (main.js:8-15) |
-| 11 | Captured before/after visual evidence for every art phase | `artifacts/phase1-audit/` (45 files), `artifacts/tunnels-upgrade/` (11), `artifacts/observatory-upgrade/` (11), `artifacts/lens-polish/` (10), `artifacts/lighthouse-upgrade/` (12) |
+| 11 | Captured before/after visual evidence for every art phase | `artifacts/phase1-audit/` (45), `artifacts/tunnels-upgrade/` (11), `artifacts/lens-polish/` (10), `artifacts/lighthouse-upgrade/` (12). ⚠️ The Phase 2C after-set under `artifacts/observatory-upgrade/` is **missing** (capture script only, verified) — the Observatory record is phase1-audit → lens-polish |
 | 12 | Engineered for graceful degradation | `addArtSprite` null-check + fallback branches in all four upgraded scenes |
 | 13 | Documented engineering decisions and trade-offs | `docs/DECISION_LOG.md` (D1–D9), per-phase reports under `docs/phases/` |
 | 14 | Used AI assistance transparently | `docs/INDIVIDUAL_CONTRIBUTIONS.md` attribution section |
 
 ## Evidence directory map (all verified)
 
-- `artifacts/phase1-audit/` — 45 files. Full audit: `<Scene>-normal/-light/-east/-southeast.png` for all scenes, `00-TitleScene-boot.png`, `99-OpeningCutsceneScene.png`, `audit-report.md`, `capture-all.mjs`, `capture-boot.mjs`, `probe-scene.mjs`, `debug-start.mjs`. **Do not modify.**
+- `artifacts/phase1-audit/` — 45 files. Full audit: `<Scene>-normal/-light/-east/-southeast.png` for all scenes, `00-TitleScene-boot.png`, `99-OpeningCutsceneScene.png`, `capture-all.mjs`, `capture-boot.mjs`, `probe-scene.mjs`, `debug-start.mjs`, `verify-hud.mjs`. (The `audit-report.md` named in the Phase 1 report is **not present** — verified; not recreated.) **Do not modify.**
 - `artifacts/phase2a-fixes/` — 31 files. Post-fix re-audit incl. `TownHallScene-combination-modal.png`, `debug-start.mjs`, `serve-audit.mjs`.
 - `artifacts/town-hall-review/` — 3 focused Town Hall captures.
 - `artifacts/tunnels-upgrade/` — `capture-tunnels.mjs` + 10 screenshots + probe JSON outputs (`probe-test.json`, `probe-test2.json`).
-- `artifacts/observatory-upgrade/` — `capture-observatory.mjs` + 10 screenshots.
-- `artifacts/lens-polish/` — 10 screenshots (lens alignment "after"; "before" = observatory-upgrade set).
+- `artifacts/observatory-upgrade/` — ⚠️ **evidence gap:** only `capture-observatory.mjs` exists; the 10 Phase 2C "after" screenshots do not (verified during the screenshot audit, not recreated). Use `lens-polish/` as the current-state Observatory set.
+- `artifacts/lens-polish/` — 10 screenshots (lens alignment "after").
 - `artifacts/lighthouse-upgrade/` — `capture-lighthouse.mjs`, `probe-band.mjs`, 10 screenshots.
 
 ## Honest boundaries for portfolio use
