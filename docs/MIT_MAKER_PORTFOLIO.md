@@ -21,9 +21,9 @@ The Last Lighthouse is a code project with moving gameplay. A focused video of a
 
 **Strong foundation:** the repository is public; README instructions explain how to install dependencies and run the Vite app; the code, tests, generators, phase reports, and visual audit materials are available. The project record includes concrete engineering investigations and corrections.
 
-**Not submission-ready yet:** there is no verified public live demo (the repository has no homepage URL, and the conventional GitHub Pages URL returned 404); no verified set of genuine gameplay screenshots or demo video is available. A retrospective Phase 3B report has since been prepared, but no contemporaneous work log exists. The screenshot files currently under `public/assets/screenshots/` are local, untracked, and visibly inconsistent with their filenames. Do not submit them as labeled.
+**Not submission-ready yet:** a public reviewer preview is deployed and verified, but no verified set of genuine gameplay screenshots or demo video is available. A retrospective Phase 3B report has been prepared, but no contemporaneous work log exists. The screenshot files currently under `public/assets/screenshots/` are local, untracked, and visibly inconsistent with their filenames. Do not submit them as labeled.
 
-The README supports a local executable path (`npm install`, `npm run dev`, or `npm run build`). This is useful, but a reviewer would need to clone the repository and run it. Provide a directly accessible demo or a genuine short video to make review straightforward. The local `127.0.0.1` address is not a public demo.
+The README retains a local executable path (`npm install`, `npm run dev`, or `npm run build`) as a fallback. The public Pages preview is the reviewer link; it is an access path for this browser demo, not a change to the standalone PC project direction.
 
 ## Factual Project and Contribution Basis
 
@@ -42,7 +42,7 @@ The source of `public/assets/cutscene/opening-cinematic.jpg` has not been verifi
 | Build/development process | Phase reports, generators, probes, tests, and before/after QA captures | Strong documentary evidence; label debug/test setup and prioritize process over decorative results |
 | Completed vs in-progress work | Village implementation and 29 assets are in the published commit | The implementation is published; the Phase 3B report is retrospective, not a contemporaneous work log |
 | Video duration | No verified portfolio video exists | Record one 75-90 second gameplay demonstration; keep total submitted video under 2 minutes |
-| Codebase plus working demo | Public GitHub source and local run instructions exist; no live homepage/deployment verified | Add an accessible hosted demo or provide the short playable video and maintain reproducible run instructions |
+| Codebase plus working demo | Public GitHub source, local run instructions, and a live Pages preview exist | Keep the verified public preview link in the submission and include a short video because the game has moving parts |
 
 ## Evidence Inventory
 
@@ -67,7 +67,7 @@ The source of `public/assets/cutscene/opening-cinematic.jpg` has not been verifi
 ## Main Evidence Gaps
 
 - **Genuine gameplay:** no verified normal-play screenshots show the title-to-opening transition, Village exploration, state switching with `L`, Old Key pickup, Observatory interaction, or lighthouse finale. Capture these in a fresh recording session through normal progression.
-- **Working demonstration:** no live public deployment is verified. GitHub's repository `homepageUrl` is empty; the conventional Pages URL returned 404. Decide whether to deploy a static build or rely on an accessible video plus the repository's executable instructions.
+- **Working demonstration:** the Pages preview is available at <https://aljo0123.github.io/The-Last-Lighthouse/>. It was opened and tested on the deployed build: the title loaded, the canvas was 960×540, Start opened the intro, Escape entered the Village, and arrow-key input changed the rendered frame. No console/page errors or failed requests were observed in that check. This browser preview is for reviewer access and does not change the standalone PC project direction.
 - **Development process:** source, probes, reports, and debug/QA images show iteration, but preserve their actual method in captions. Do not relabel them as natural gameplay.
 - **Phase 2C:** the ten original Observatory after-captures are missing. `lens-polish/` is a later set and must stay identified as such; do not recreate or backdate the lost images.
 - **Phase 3B:** the Village implementation, generator, assets, and selected captures are published. A retrospective technical report is available, but no contemporaneous Phase 3B work log exists.
@@ -107,7 +107,7 @@ This plan deliberately does not nominate the mislabelled files under `public/ass
 
 ## Demo Accessibility and Next Steps
 
-The codebase is public, and the README provides local `npm install` / `npm run dev` instructions. A local `127.0.0.1` URL is not accessible to admissions reviewers. No homepage is configured and the conventional GitHub Pages URL returned 404 during this audit. Before submission, either deploy a working static build and verify it externally, or provide the short genuine gameplay video as the accessible demonstration alongside the repository. Do not claim a hosted demo until it is tested from outside the development machine.
+The codebase is public, and the README provides local `npm install` / `npm run dev` instructions. The GitHub Pages preview at <https://aljo0123.github.io/The-Last-Lighthouse/> was verified externally after deployment. Keep the 75-90 second gameplay video as a concise visual explanation, not a promotional reel, and retain the repository link as the codebase reference.
 
 Recommended order:
 

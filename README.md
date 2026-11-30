@@ -30,6 +30,9 @@ npm run preview
 - Scene progression is gated by puzzle/story flags. Art is layered separately from collision geometry; the scene-art pipeline includes fallbacks when an art texture is unavailable.
 - Developer navigation and test hooks are available in development mode only; the production build does not expose them, including with `?dev=1`.
 
+## Reviewer browser preview
+The PC game also has a browser-hosted preview for portfolio reviewers: [The Last Lighthouse demo](https://aljo0123.github.io/The-Last-Lighthouse/). This is an access path for review, not a change to the project's standalone PC direction.
+
 ## Build and tests
 ```powershell
 npm run build
