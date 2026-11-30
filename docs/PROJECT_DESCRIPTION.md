@@ -1,0 +1,8 @@
+# The Last Lighthouse
+I wanted to make a 2D adventure game where exploring a place also means learning its story. *The Last Lighthouse* follows Aster on a mysterious island, through an abandoned village, forests, underground tunnels, a research station, an Observatory, and an old lighthouse.
+
+The central mechanic lets the player switch between NORMAL and LIGHT. Each state reveals different visual clues and changes how some puzzles work. To progress, the player explores, collects items, interacts with objects, and connects clues across several locations.
+
+I started the project because I wanted to build a 2D adventure game that I could keep improving, bringing exploration, puzzles, and storytelling into one experience. At the time, I hoped I might eventually publish it on platforms such as Poki and CrazyGames. That was a future ambition, not a current release plan or a claim that the game has been published there.
+
+I developed the project through self-learning, research, experimentation, and debugging. I set the project direction, narrative intent, priorities, and constraints, and reviewed the results. I used OpenCode as an AI coding assistant for implementation work documented in the repository; I am not claiming that I independently wrote every line of code or created every asset. Working through the puzzle and interaction systems, and connecting them to the story, became one of the most rewarding parts of the project. I also learned to investigate problems with evidence, such as probing the scene when art failed to load or rendered incorrectly. The opening cinematic image's source has not been verified, so I make no authorship or generation claim about it.

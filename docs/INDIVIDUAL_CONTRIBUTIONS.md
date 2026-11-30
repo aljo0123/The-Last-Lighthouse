@@ -19,16 +19,20 @@ calibration/experiment → observatory meridian → lighthouse crystal and
 foundation bearing) is gated by story/progression values persisted in browser
 `localStorage`.
 
-**Attribution:** the owner supplied project direction and narrative intent;
-implementation was developed interactively with AI coding assistance. This is
-not a claim that every line or asset was authored manually by the owner. Personal
-pre-code notes or sketches are not present in the repository and are not claimed.
+**Attribution:** the project record attributes project direction and narrative
+intent to the owner. Implementation in the documented coding sessions was
+developed with AI coding assistance; the record identifies OpenCode as the
+coding agent. The owner's documented contributions are direction, scope,
+constraints, review, and acceptance. This does not claim that every line or
+asset was manually authored by the owner. Personal pre-code notes or sketches
+are not present in the repository and are not claimed.
 
 ## Owner contributions supported by the development record
 
-The phases documented in `docs/phases/` were executed in interactive sessions
-where the project owner directed the work and OpenCode implemented it. The
-owner's verifiable contributions during these phases:
+The development record describes the documented phases as interactive
+AI-assisted work directed and reviewed by the project owner. It attributes
+implementation in those sessions to OpenCode. The owner's contributions
+supported by that record are:
 
 - **Project direction and scope:** selected work priorities and specified
   constraints such as preserving gameplay during art changes and avoiding
@@ -38,17 +42,17 @@ owner's verifiable contributions during these phases:
   or pushing. Phase reports document examples of provisional acceptance and
   verification-only follow-up.
 - **Portfolio stewardship:** requested transparent attribution, accurate
-  evidence, explicit limitations, and preservation of existing working-tree
-  changes pending review.
+  evidence, and explicit limitations, including not reconstructing missing
+  historical evidence.
 
 ## Work implemented with AI coding assistance (OpenCode)
 
-The following were implemented in this repository with AI assistance, with the
-owner reviewing and directing:
+The development record attributes the following implementation work to AI
+assistance, with the owner providing direction and review:
 
 - The documented scene-art generators and their generated PNG assets
-  (`scripts/generate-*.mjs`, `public/assets/art/`), with the in-progress
-  village generator and assets still uncommitted for owner review.
+  (`scripts/generate-*.mjs`, `public/assets/art/`), including the published
+  Village generator and its 29 assets.
 - Art-layer integration, fallback paths, and depth fixes in documented scene
   upgrades.
 - Playwright test maintenance, including measured timeout hardening of a
@@ -77,8 +81,8 @@ output were used for the generated sets.
   phase reports.
 - **Testing method:** Playwright uses Chromium, one worker, development-only
   scene hooks for focused stateful coverage, and a production build served at a
-  nested path for deployment checks. The current run passed 50/50; see
-  `TESTING_AND_QUALITY.md` for commands and the chunk advisory.
+  nested path for deployment checks. The finalization record and the superseded
+  49/50 local logs are distinguished in `TESTING_AND_QUALITY.md`.
 - **Process lesson:** capture and probe before editing; keep art separate from
   collision and puzzle logic; document failures and evidence gaps rather than
   reconstructing missing history.
@@ -99,9 +103,9 @@ output were used for the generated sets.
 | Skill | Evidence |
 |---|---|
 | Systems design | World-state architecture, scene gating, interaction system (main.js) |
-| Debugging discipline | Probe-based identification of the crystal-triangle band; timeout flake root-cause analysis; Phase 2E CRC/loader-failure diagnosis |
-| Original digital art | Deterministic generator scripts and generated assets; counts and current in-progress village set are qualified in `docs/ART_PIPELINE.md` |
-| Test engineering | Playwright suites, production-build verification, timeout hardening without assertion changes |
+| Evidence-based engineering | Probe-based identification of the crystal-triangle band; measured timeout analysis; Phase 2E CRC/loader-failure diagnosis (AI-assisted implementation, owner-directed review) |
+| Procedural pixel-art pipeline | Deterministic generator scripts and generated assets, including the published Village set; implementation attribution is described above |
+| Test engineering process | Playwright suites, production-build verification, and timeout hardening without assertion changes; implementation attribution is described above |
 | Technical writing | This documentation system, phase reports |
 | Process management | Incremental phases, evidence preservation rules, verification gates, Git baseline + screenshot audit |
 

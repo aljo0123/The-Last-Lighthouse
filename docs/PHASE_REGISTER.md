@@ -1,6 +1,6 @@
 # Phase Register — The Last Lighthouse
 
-Status values: `complete` · `ongoing` · `planned` · `partially documented`
+Status values: `complete` · `ongoing` · `planned` · `partially documented` · `published (retrospective report)`
 (partially documented = the phase happened and its evidence exists, but some
 historical detail could not be verified — see the phase report for what is
 marked `[TO CONFIRM]`).
@@ -14,7 +14,7 @@ marked `[TO CONFIRM]`).
 | 2D | Lighthouse interior original artwork pass | complete | [phases/PHASE_2D_LIGHTHOUSE_ART.md](phases/PHASE_2D_LIGHTHOUSE_ART.md) | `artifacts/lighthouse-upgrade/` |
 | 2E | Lighthouse Upper lamp-room artwork pass | complete | [phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md](phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md) | `artifacts/lighthouse-upper-upgrade/` |
 | 3A | HUD/interface polish: in-game HUD title removed, translucent panel style | complete | [phases/PHASE_3A_HUD_POLISH.md](phases/PHASE_3A_HUD_POLISH.md) | `artifacts/phase3a-hud-polish/` |
-| 3B | Village exterior art: generator, scene integration, 29 generated assets, and capture evidence currently present in the working tree; owner review/final Git selection pending | ongoing (uncommitted) | [DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md) | `artifacts/village-upgrade/` |
+| 3B | Village exterior generator, scene integration, 29 generated assets, and 10 NORMAL/LIGHT captures are published; report is retrospective, with no contemporaneous work log | published (retrospective report) | [phases/PHASE_3B_VILLAGE_ART.md](phases/PHASE_3B_VILLAGE_ART.md) | `artifacts/village-upgrade/` |
 
 ## Pre-documentation history (reconstructed from evidence only)
 

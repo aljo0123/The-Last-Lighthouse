@@ -4,12 +4,14 @@ Decisions with real project consequences, each with the alternative that was
 considered and the reason for the choice. Where the decision was made during a
 specific phase, the phase report has the fuller story.
 
-## D1 — Artwork as deterministic generated PNGs, not hand-drawn or stock art
+## D1 — Scene pixel art as deterministic generated PNGs
 
 **Decision:** scene-art assets in the documented generator pipeline are
 produced by Node scripts that draw pixels and encode PNGs with a hand-written
-encoder. The village exterior generator is currently uncommitted work; see
-`ART_PIPELINE.md` and the Phase 3B working-tree note.
+encoder. The Village exterior generator and its 29 generated images are now
+included in the published repository. The retrospective Phase 3B report is
+based on surviving source and evidence rather than a contemporaneous work log;
+see `ART_PIPELINE.md` for the asset and cinematic-provenance scope.
 **Alternatives:** external sprite packs (rejected: licensing + originality for
 a portfolio piece); hand-drawn in an editor (rejected: not reproducible, no
 pipeline, and edits can't be diffed).

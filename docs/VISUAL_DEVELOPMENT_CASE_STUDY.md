@@ -6,8 +6,11 @@ that exists in this repository; phases with incomplete evidence say so
 explicitly. See [PHASE_REGISTER.md](PHASE_REGISTER.md) for the phase index
 and [PORTFOLIO_EVIDENCE.md](PORTFOLIO_EVIDENCE.md) for the claim→evidence map.
 
-All artwork shown was produced by committed, seeded generator scripts —
-nothing was hand-drawn in an editor and no asset packs were used.
+The scene pixel-art assets discussed below were produced by committed, seeded
+generator scripts; this does not establish the provenance of every image asset
+in the game. The opening cinematic JPG is not covered by this claim because its
+source and attribution have not been verified. No claim is made here about
+hand-drawing or authorship of that JPG.
 
 ---
 

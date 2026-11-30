@@ -16,9 +16,11 @@ exists in this repository.
 | [TESTING_AND_QUALITY.md](TESTING_AND_QUALITY.md) | Test suites, build verification, known issues |
 | [DECISION_LOG.md](DECISION_LOG.md) | Design/engineering decisions, alternatives, rationale |
 | [INDIVIDUAL_CONTRIBUTIONS.md](INDIVIDUAL_CONTRIBUTIONS.md) | Evidence-based record of individual contribution |
+| [PROJECT_DESCRIPTION.md](PROJECT_DESCRIPTION.md) | First-person project description with AI-assistance disclosure |
+| [MIT_MAKER_PORTFOLIO.md](MIT_MAKER_PORTFOLIO.md) | Readiness audit, evidence gaps, demo access, and proposed attachments |
 | [PORTFOLIO_EVIDENCE.md](PORTFOLIO_EVIDENCE.md) | Claim → evidence map (files, screenshots, tests) |
 | [VISUAL_DEVELOPMENT_CASE_STUDY.md](VISUAL_DEVELOPMENT_CASE_STUDY.md) | Screenshot-driven chronology of the visual overhaul |
-| [phases/](phases/) | One detailed report per phase |
+| [phases/](phases/) | Phase reports, including the retrospective [Phase 3B Village report](phases/PHASE_3B_VILLAGE_ART.md) |
 
 ## Rules followed by this documentation system
 
@@ -43,6 +45,9 @@ exists in this repository.
 | `artifacts/observatory-upgrade/` | ⚠️ Capture script only — the 10 Phase 2C "after" screenshots named in [phases/PHASE_2C_OBSERVATORY_ART.md](phases/PHASE_2C_OBSERVATORY_ART.md) are **not present** (verified during the screenshot-evidence audit; not recreated) |
 | `artifacts/lens-polish/` | 10 post-lens-alignment Observatory screenshots (NORMAL/LIGHT × 5 locations) — also the surviving after-set for the Phase 2C artwork pass itself |
 | `artifacts/lighthouse-upgrade/` | Capture script, band-probe script, 10 screenshots (NORMAL/LIGHT × 5 locations) |
+| `artifacts/lighthouse-upper-upgrade/` | Capture/probe scripts and 10 NORMAL/LIGHT screenshots |
+| `artifacts/phase3a-hud-polish/` | HUD polish captures and capture script |
+| `artifacts/village-upgrade/` | 12 committed files: capture helper, `probe-boot.png`, and 10 Village NORMAL/LIGHT screenshots (5 viewpoints each); see retrospective [Phase 3B report](phases/PHASE_3B_VILLAGE_ART.md) |
 
 Note: the `lens-polish/` directory contains the *after* captures for the
 telescope lens alignment. Because the Phase 2C "after" set is missing, the
@@ -51,7 +56,10 @@ phase1-audit (before) → lens-polish (after).
 
 ## Screenshot-evidence audit (Git baseline session)
 
-Verified during the Git-baseline work, against every `artifacts/` directory:
+Verified during the Git-baseline work against the evidence directories present
+at that time. The Village evidence was added later and is listed separately
+above; its phase report is retrospective, not a contemporaneous development
+log.
 
 | Directory | Files on disk | Docs claim | Verdict |
 |---|---|---|---|

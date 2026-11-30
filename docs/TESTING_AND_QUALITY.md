@@ -13,11 +13,21 @@
   `production-build.spec.js` (bundle served from a nested path, cheat panel
   hidden, query-string opt-in rejected).
 
-## Current finalization run
-- `npm run build` — **passed**, Vite 8.3.2, 2.40 s. The production JS chunk
+## Finalization record and retained logs
+- The finalization record reports `npm run build` **passed**, Vite 8.3.2,
+  2.40 s. The production JS chunk
   is 1,561.67 kB minified and triggers Vite's >500 kB advisory; build exits 0.
-- `npx playwright test --reporter=list` — **50 passed**, 0 failed, 7.2 min,
-  Chromium, one worker. This includes the four production-build tests.
+- The finalization record reports `npx playwright test --reporter=list` —
+  **50 passed**, 0 failed, 7.2 min, Chromium, one worker, including four
+  production-build tests. The published repository does not contain the raw
+  output for this passing run.
+- Two retained local logs report **49 passed, 1 failed**. They were produced
+  by an earlier production-test revision that used timed blind-walking to
+  collect the Old Key. Its pickup assertion timed out; that navigation was
+  removed before the published commit. These logs are not results for the
+  published production test. The focused `abandoned-house.spec.js` development
+  test positions the player within interaction range, collects the key, and
+  verifies persistence after reload; it passed in both logged runs.
 - The production-playability test covers title boot, starting/skipping the
   cutscene, and village movement with browser/network error checks. The suite
   also separately verifies nested-path asset loading and production developer
@@ -64,12 +74,11 @@ hooks from development builds without replacing the coverage they support.
   is 1,561.67 kB minified; Vite prints a code-splitting suggestion. The build
   succeeds and the full production-build suite passes. No change made because
   code splitting is outside the critical-bug scope.
-- The earlier production smoke-test attempt extended into blind-walk item
-  pickup and failed to reach the key. That navigation is not treated as a game
-  defect: deterministic pickup and persistence remain covered by the focused
-  abandoned-house tests. The final production smoke test retains title,
-  cutscene, and movement checks; the final full suite passed **50/50**.
-- No other failures were observed in the final full-suite run.
+- The outdated production smoke-test pickup failure is separated above from
+  the published suite. The final production smoke test retains title,
+  cutscene, and movement checks. The finalization record reports 50/50; do not
+  present the older 49/50 logs as results for that published test selection.
+- No other failures were recorded in the finalization run described above.
 
 ## Build verification
 

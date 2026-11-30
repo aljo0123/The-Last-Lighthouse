@@ -5,33 +5,45 @@ Historical rows describe the documented art phases; current finalization checks
 are listed separately below. The root README and contribution record give a
 short project overview and transparent authorship context.
 
+This map describes project outcomes, not sole authorship. The development
+record attributes documented implementation to AI coding assistance, with the
+owner providing direction, scope, review, and acceptance; exact early
+authorship splits cannot be established. See
+[INDIVIDUAL_CONTRIBUTIONS.md](INDIVIDUAL_CONTRIBUTIONS.md).
+
 ## Claims → evidence
 
 | # | Claim | Evidence |
 |---|---|---|
-| 1 | Built a multi-scene browser game with Phaser 4, JavaScript, and Vite | `src/main.js`, `src/audio.js`, `package.json`; current production build passes |
-| 2 | Implemented NORMAL/LIGHT world states that affect puzzle clues, visuals, and audio mix | `WORLD_STATES`, `toggleLightShift()`, scene world-state handlers, `src/audio.js`; state transition assertions in `game.spec.js` and `audio.spec.js` |
-| 3 | Implemented a multi-scene narrative and gated puzzle chain | Scene gating and ending review in `src/main.js`; opening text and narrative assertions in `opening-cutscene.spec.js`; see attribution limits in `INDIVIDUAL_CONTRIBUTIONS.md` |
-| 4 | Built an original procedural pixel-art pipeline | `scripts/generate-*.mjs`, `docs/ART_PIPELINE.md`; seeded generators and PNG encoder are inspectable. Asset counts in the older phases are historical, not a verified current total. |
-| 5 | Wrote a custom PNG encoder (no image libraries) | `scripts/generate-tunnels-art.mjs` lines 1–100 (CRC32, IHDR/IDAT/IEND assembly) |
-| 6 | Separated visual layers from physics and interactions during scene-art work | `addArtSprite`, plain collision rectangles, marker-based interaction system; final regression and scene suites pass. Village exterior art is still uncommitted work and not claimed as finalized. |
+| 1 | Multi-scene browser game using Phaser 4, JavaScript, and Vite | `src/main.js`, `src/audio.js`, `package.json`; build results are summarized below |
+| 2 | NORMAL/LIGHT world states affect puzzle clues, visuals, and audio mix | `WORLD_STATES`, `toggleLightShift()`, scene world-state handlers, `src/audio.js`; state transition assertions in `game.spec.js` and `audio.spec.js` |
+| 3 | Multi-scene narrative and gated puzzle chain | Scene gating and ending review in `src/main.js`; opening text and narrative assertions in `opening-cutscene.spec.js` |
+| 4 | Procedural scene pixel-art pipeline | `scripts/generate-*.mjs`, `docs/ART_PIPELINE.md`; seeded generators and PNG encoder are inspectable. Asset counts in older phases are historical. The opening cinematic JPG has unverified provenance. |
+| 5 | Custom PNG encoder with no image-library dependency | `scripts/generate-tunnels-art.mjs` (CRC32, IHDR/IDAT/IEND assembly) |
+| 6 | Visual layers are separate from physics and interaction geometry | `addArtSprite`, plain collision rectangles, marker-based interaction system; Village exterior integration and assets are included in the published commit |
 | 6b | Established a version-controlled baseline for the portfolio | Git initialized post-2D (commit `a5e8aa2`); screenshot-evidence audit recorded in `docs/README.md`; case study in `docs/VISUAL_DEVELOPMENT_CASE_STUDY.md` |
-| 7 | Diagnosed a visual-only defect to its root cause with a live probe | `artifacts/lighthouse-upgrade/probe-band.mjs` output → crystal triangle ~7.4M px width → one-line containment |
-| 8 | Measured and hardened a slow persistence test without weakening its assertions | Historical probe and test results in `docs/TESTING_AND_QUALITY.md`; timeout is scoped to one test in `tests/e2e/game.spec.js` |
-| 9 | Maintained regression test coverage across an art overhaul | `tests/e2e/gameplay-regressions.spec.js` (8 tests), `tests/e2e/audio.spec.js`, `production-build.spec.js` (4 tests) |
-| 10 | Verified the production bundle loads under a nested path and excludes dev tools | `tests/e2e/production-build.spec.js` (4/4 current finalization run) |
+| 7 | A live probe isolated a visual-only defect | `artifacts/lighthouse-upgrade/probe-band.mjs`; the legacy crystal triangle reported ~7.4M px width and was hidden behind the new art |
+| 8 | A measured timeout adjustment preserved test assertions | Historical probe and test results in `docs/TESTING_AND_QUALITY.md`; the timeout is scoped to one test in `tests/e2e/game.spec.js` |
+| 9 | Regression coverage spans gameplay and audio during the art changes | `tests/e2e/gameplay-regressions.spec.js`, `tests/e2e/audio.spec.js`, and `production-build.spec.js` |
+| 10 | Production bundle checks nested-path loading and dev-tool exclusion | `tests/e2e/production-build.spec.js`; finalization notes report 4/4, with run-version context below |
 | 11 | Preserved screenshot evidence across documented visual phases | Phase evidence directories listed below. ⚠️ The Phase 2C after-set under `artifacts/observatory-upgrade/` is missing; `lens-polish/` is the later surviving Observatory capture set. |
-| 12 | Engineered for graceful degradation | `addArtSprite` null-check + fallback branches in all four upgraded scenes |
-| 13 | Documented engineering decisions and trade-offs | `docs/DECISION_LOG.md` (D1–D9), per-phase reports under `docs/phases/` |
+| 12 | Art-loading fallback branches preserve a base rendering | `addArtSprite` null-check and scene fallback branches |
+| 13 | Engineering decisions and trade-offs are documented | `docs/DECISION_LOG.md` (D1–D9), documented phase reports under `docs/phases/` |
 | 14 | Disclosed AI-assisted implementation and limits on historical authorship claims | `docs/INDIVIDUAL_CONTRIBUTIONS.md` |
 
 ## Current finalization verification
 - Production build: `npm run build` passed in 2.40 s; Vite reported the known
   large JavaScript chunk advisory (1,561.67 kB minified).
-- End-to-end suite: `npx playwright test --reporter=list` passed 50/50 in
-  Chromium with one worker; production-build suite passed 4/4.
-- These results verify the current working tree, including uncommitted changes;
-  they do not imply every working-tree change has been staged or approved.
+- The finalization record reports `npx playwright test --reporter=list` passed
+  50/50 in Chromium with one worker; it reports 4/4 production-build tests.
+  The published repository does not include the raw output for that passing
+  run.
+- Two retained local logs show 49/50 from an earlier production-test revision
+  whose timed blind walk attempted the Old Key pickup. That assertion was
+  removed before publication; the published production smoke test covers
+  startup, cutscene, and movement. The focused abandoned-house development test
+  covers Old Key pickup and persistence and passed in those runs. These older
+  logs are not results for the published production test.
 
 ## Evidence directory map (historical audit)
 
@@ -43,17 +55,22 @@ short project overview and transparent authorship context.
 - `artifacts/lens-polish/` — 10 screenshots (lens alignment "after").
 - `artifacts/lighthouse-upgrade/` — `capture-lighthouse.mjs`, `probe-band.mjs`, 10 screenshots.
 - `artifacts/lighthouse-upper-upgrade/` — `capture-lighthouse-upper.mjs`, `probe-scene.mjs`, 10 screenshots (Phase 2E: NORMAL/LIGHT × 5 vantages; captured against the production dist).
-- `artifacts/village-upgrade/` — uncommitted working-tree evidence for the in-progress village exterior art: 10 NORMAL/LIGHT scene captures plus probe/capture images and scripts. Review before deciding whether to include; do not treat this as a completed phase.
+- `artifacts/village-upgrade/` — 12 files in the published commit: the capture
+  helper, `probe-boot.png`, and 10 NORMAL/LIGHT scene captures. See the
+  retrospective [Phase 3B report](phases/PHASE_3B_VILLAGE_ART.md); no
+  contemporaneous Phase 3B work log is available.
 
 ## Honest boundaries for portfolio use
 
 - Do not claim player numbers, awards, or external impact — no such evidence
   exists.
-- Do not claim the artwork was drawn by hand in an editor — it is generated by
-  scripts (which is itself a strong claim, see row 4). Some generated village
-  assets and their generator are still uncommitted and must not be described as
-  part of a committed portfolio version until explicitly selected.
+- Do not claim the generated scene pixel art was drawn by hand in an editor;
+  its committed generators and assets are inspectable (see row 4). The Village
+  set is published; its Phase 3B report is retrospective, not contemporaneous.
+- The provenance of `public/assets/cutscene/opening-cinematic.jpg` is not
+  documented. Do not claim owner authorship or a generation method for it until
+  its source and applicable attribution are confirmed.
 - Do not claim the whole codebase was hand-written — see the attribution doc.
 - Frame impact as engineering practice (reproducibility, preservation of
-  gameplay under visual change, evidence-based debugging); do not claim the
-  uncommitted Phase 3B art is finalized or accepted without owner review.
+  gameplay under visual change, evidence-based debugging), with individual
+  contributions described separately from AI-assisted implementation.

@@ -25,6 +25,50 @@ not a simple linear scene-transition sequence.
 Resolution: 960×540, `Phaser.Scale.FIT`, centered, 320×180 min to 1920×1080
 max; arcade physics, no debug.
 
+## Architecture Diagram
+
+```mermaid
+flowchart TB
+  subgraph Build[Build and assets]
+    Vite[Vite dev server and production build]
+    HTML[index.html]
+    Main[src/main.js: Phaser configuration and scenes]
+    Generators[scripts/generate-*-art.mjs]
+    Assets[public/assets: generated art and game assets]
+    Vite --> HTML --> Main
+    Generators --> Assets
+  end
+
+  subgraph Runtime[Browser runtime]
+    Boot[BootScene: preload assets]
+    Scenes[11 scenes: Village, Town Hall, Abandoned House, Lighthouse, Forest, Tunnels, Research Station, Observatory, Lighthouse Upper, Title, Opening Cutscene]
+    Shared[Shared gameplay systems: movement, collisions, interactions, world state, progression]
+    Storage[(Browser localStorage)]
+    Audio[src/audio.js: AudioDirector]
+    WebAudio[Web Audio API: synthesized audio]
+    Main --> Boot --> Scenes
+    Main --> Shared
+    Scenes --> Shared
+    Shared --> Storage
+    Main --> Audio --> WebAudio
+    Assets --> Boot
+  end
+
+  Tests[Playwright E2E tests]
+  Dev[Vite development server]
+  Dist[Production dist]
+  DistServer[scripts/serve-dist.mjs at /game/]
+  Tests --> Dev
+  Vite --> Dist --> DistServer
+  Tests --> DistServer
+```
+
+The scene list is a set of runtime scenes, not a claim that play follows a
+single linear chain. Playwright uses development-only scene hooks for focused
+tests; production-build checks also exercise the built game without those
+hooks. Generated scene-art PNGs are distinct from the opening cinematic JPG,
+whose provenance is unverified (see `ART_PIPELINE.md`).
+
 ## Core systems
 
 - **World state (`WORLD_STATES`):** `NORMAL` and `LIGHT`, persisted in
@@ -86,3 +130,13 @@ loading.
   because its geometry degenerates to a ~7.4M px-wide band.
 - Seeded asset generation makes generated PNG output reproducible when scripts
   are run with their fixed seeds.
+
+## Documented Engineering Challenges
+
+| Challenge | Investigation and resolution | Evidence |
+|---|---|---|
+| Phase 2E PNGs silently fell back to placeholders | Phaser rejected generated PNGs because a copied CRC-table loop differed from the proven encoder. A live texture probe exposed the failed loads; restoring the verified loop allowed the assets to load. | [Phase 2E report](phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md), `artifacts/lighthouse-upper-upgrade/probe-scene.mjs` |
+| Cyan band across the Lighthouse | A scene-child probe found a legacy crystal triangle with an approximately 7.4-million-pixel width. The visual was hidden behind the new art while retaining the existing puzzle visual update behavior. | [Phase 2D report](phases/PHASE_2D_LIGHTHOUSE_ART.md), `artifacts/lighthouse-upgrade/probe-band.mjs` |
+| Art layers hidden under base fills | Tunnels/Lighthouse/upper-room tile layers rendered below opaque floor or wall fills. Depth ordering was corrected and the scenes were recaptured. Collision bodies remained separate from decorative art. | [Phase 2B report](phases/PHASE_2B_TUNNELS_ART.md), [Phase 2D report](phases/PHASE_2D_LIGHTHOUSE_ART.md), [Phase 2E report](phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md) |
+| Observatory lens glow missed the eyepiece | The report documents a measured offset of about 11 pixels and a coordinate-based repositioning, followed by a focused test and later captures. The original Phase 2C after-set is missing; the surviving `lens-polish` captures are later evidence, not the lost original set. | [Phase 2C report](phases/PHASE_2C_OBSERVATORY_ART.md), `artifacts/lens-polish/` |
+| Multi-boot tunnel test exceeded its timeout under load | A probe measured an approximately 8-second nominal runtime; the timeout was raised for this one test only, without weakening assertions. | [Phase 2B report](phases/PHASE_2B_TUNNELS_ART.md), [Testing and Quality](TESTING_AND_QUALITY.md) |
