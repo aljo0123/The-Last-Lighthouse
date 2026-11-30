@@ -1,31 +1,39 @@
 # Portfolio Evidence Map — The Last Lighthouse
 
-Each row connects a claim you might make about this project to concrete,
-verifiable evidence in the repository. Every path was verified to exist during
-the documentation phase. Use this as the source of truth for any portfolio
-narrative.
+Each row connects a portfolio claim to implementation, test, or artifact evidence.
+Historical rows describe the documented art phases; current finalization checks
+are listed separately below. The root README and contribution record give a
+short project overview and transparent authorship context.
 
 ## Claims → evidence
 
 | # | Claim | Evidence |
 |---|---|---|
-| 1 | Built a complete browser game in Phaser + Vite | `src/main.js` (12 scenes, ~7,960 lines), `src/audio.js`, `package.json`, playable production bundle via `npm run build` |
-| 2 | Implemented a two-state world (NORMAL/LIGHT) affecting puzzles, audio, and visuals | `WORLD_STATES` + `toggleLightShift` (main.js:30, 205), per-scene `apply*WorldState()` methods, `src/audio.js` state mixing |
-| 3 | Designed an original multi-scene narrative and puzzle chain | Scene gating code (e.g. main.js:6675, 8232), `showEndingReview` (main.js:5283), opening narration (main.js:38) |
-| 4 | Created 100+ original pixel-art assets via reproducible code | `scripts/generate-*.mjs` (7 generators incl. `generate-lighthouse-upper-art.mjs`), `public/assets/art/tiles` (19 files), `public/assets/art/props` (102 files); rerun any script for byte-identical output |
+| 1 | Built a multi-scene browser game with Phaser 4, JavaScript, and Vite | `src/main.js`, `src/audio.js`, `package.json`; current production build passes |
+| 2 | Implemented NORMAL/LIGHT world states that affect puzzle clues, visuals, and audio mix | `WORLD_STATES`, `toggleLightShift()`, scene world-state handlers, `src/audio.js`; state transition assertions in `game.spec.js` and `audio.spec.js` |
+| 3 | Implemented a multi-scene narrative and gated puzzle chain | Scene gating and ending review in `src/main.js`; opening text and narrative assertions in `opening-cutscene.spec.js`; see attribution limits in `INDIVIDUAL_CONTRIBUTIONS.md` |
+| 4 | Built an original procedural pixel-art pipeline | `scripts/generate-*.mjs`, `docs/ART_PIPELINE.md`; seeded generators and PNG encoder are inspectable. Asset counts in the older phases are historical, not a verified current total. |
 | 5 | Wrote a custom PNG encoder (no image libraries) | `scripts/generate-tunnels-art.mjs` lines 1–100 (CRC32, IHDR/IDAT/IEND assembly) |
-| 6 | Preserved gameplay while replacing all scene artwork | Zero-alpha collision rects + fallback branches; suites passing: 28/28 (2C), 14/14 + 2/2 (2D), 2/2 + 11/11 (2E), tunnels 3/3 after fix |
+| 6 | Separated visual layers from physics and interactions during scene-art work | `addArtSprite`, plain collision rectangles, marker-based interaction system; final regression and scene suites pass. Village exterior art is still uncommitted work and not claimed as finalized. |
 | 6b | Established a version-controlled baseline for the portfolio | Git initialized post-2D (commit `a5e8aa2`); screenshot-evidence audit recorded in `docs/README.md`; case study in `docs/VISUAL_DEVELOPMENT_CASE_STUDY.md` |
 | 7 | Diagnosed a visual-only defect to its root cause with a live probe | `artifacts/lighthouse-upgrade/probe-band.mjs` output → crystal triangle ~7.4M px width → one-line containment |
-| 8 | Root-caused a flaky test by measurement, then fixed it minimally | Probe JSON: 8,154 ms pass; 3-run table in `docs/TESTING_AND_QUALITY.md`; fix is one line at `tests/e2e/game.spec.js:360` |
+| 8 | Measured and hardened a slow persistence test without weakening its assertions | Historical probe and test results in `docs/TESTING_AND_QUALITY.md`; timeout is scoped to one test in `tests/e2e/game.spec.js` |
 | 9 | Maintained regression test coverage across an art overhaul | `tests/e2e/gameplay-regressions.spec.js` (8 tests), `tests/e2e/audio.spec.js`, `production-build.spec.js` (4 tests) |
-| 10 | Verified the production build is self-contained and cheat-free | `production-build.spec.js` passing; nested-path serving (`/game/`), `?dev=1` gating (main.js:8-15) |
-| 11 | Captured before/after visual evidence for every art phase | `artifacts/phase1-audit/` (45), `artifacts/tunnels-upgrade/` (11), `artifacts/lens-polish/` (10), `artifacts/lighthouse-upgrade/` (12). ⚠️ The Phase 2C after-set under `artifacts/observatory-upgrade/` is **missing** (capture script only, verified) — the Observatory record is phase1-audit → lens-polish |
+| 10 | Verified the production bundle loads under a nested path and excludes dev tools | `tests/e2e/production-build.spec.js` (4/4 current finalization run) |
+| 11 | Preserved screenshot evidence across documented visual phases | Phase evidence directories listed below. ⚠️ The Phase 2C after-set under `artifacts/observatory-upgrade/` is missing; `lens-polish/` is the later surviving Observatory capture set. |
 | 12 | Engineered for graceful degradation | `addArtSprite` null-check + fallback branches in all four upgraded scenes |
 | 13 | Documented engineering decisions and trade-offs | `docs/DECISION_LOG.md` (D1–D9), per-phase reports under `docs/phases/` |
-| 14 | Used AI assistance transparently | `docs/INDIVIDUAL_CONTRIBUTIONS.md` attribution section |
+| 14 | Disclosed AI-assisted implementation and limits on historical authorship claims | `docs/INDIVIDUAL_CONTRIBUTIONS.md` |
 
-## Evidence directory map (all verified)
+## Current finalization verification
+- Production build: `npm run build` passed in 2.40 s; Vite reported the known
+  large JavaScript chunk advisory (1,561.67 kB minified).
+- End-to-end suite: `npx playwright test --reporter=list` passed 50/50 in
+  Chromium with one worker; production-build suite passed 4/4.
+- These results verify the current working tree, including uncommitted changes;
+  they do not imply every working-tree change has been staged or approved.
+
+## Evidence directory map (historical audit)
 
 - `artifacts/phase1-audit/` — 45 files. Full audit: `<Scene>-normal/-light/-east/-southeast.png` for all scenes, `00-TitleScene-boot.png`, `99-OpeningCutsceneScene.png`, `capture-all.mjs`, `capture-boot.mjs`, `probe-scene.mjs`, `debug-start.mjs`, `verify-hud.mjs`. (The `audit-report.md` named in the Phase 1 report is **not present** — verified; not recreated.) **Do not modify.**
 - `artifacts/phase2a-fixes/` — 31 files. Post-fix re-audit incl. `TownHallScene-combination-modal.png`, `debug-start.mjs`, `serve-audit.mjs`.
@@ -35,14 +43,17 @@ narrative.
 - `artifacts/lens-polish/` — 10 screenshots (lens alignment "after").
 - `artifacts/lighthouse-upgrade/` — `capture-lighthouse.mjs`, `probe-band.mjs`, 10 screenshots.
 - `artifacts/lighthouse-upper-upgrade/` — `capture-lighthouse-upper.mjs`, `probe-scene.mjs`, 10 screenshots (Phase 2E: NORMAL/LIGHT × 5 vantages; captured against the production dist).
+- `artifacts/village-upgrade/` — uncommitted working-tree evidence for the in-progress village exterior art: 10 NORMAL/LIGHT scene captures plus probe/capture images and scripts. Review before deciding whether to include; do not treat this as a completed phase.
 
 ## Honest boundaries for portfolio use
 
 - Do not claim player numbers, awards, or external impact — no such evidence
   exists.
 - Do not claim the artwork was drawn by hand in an editor — it is generated by
-  committed scripts (which is itself a strong claim, see row 4).
+  scripts (which is itself a strong claim, see row 4). Some generated village
+  assets and their generator are still uncommitted and must not be described as
+  part of a committed portfolio version until explicitly selected.
 - Do not claim the whole codebase was hand-written — see the attribution doc.
 - Frame impact as engineering practice (reproducibility, preservation of
-  gameplay under visual change, evidence-based debugging), which the evidence
-  fully supports.
+  gameplay under visual change, evidence-based debugging); do not claim the
+  uncommitted Phase 3B art is finalized or accepted without owner review.

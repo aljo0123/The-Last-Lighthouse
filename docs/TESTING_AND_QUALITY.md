@@ -11,15 +11,26 @@
   (8 gated-behavior regressions), `audio.spec.js`, `abandoned-house.spec.js`,
   `town-hall.spec.js`, `opening-cutscene.spec.js`,
   `production-build.spec.js` (bundle served from a nested path, cheat panel
-  hidden, `?dev=1` opt-in).
+  hidden, query-string opt-in rejected).
+
+## Current finalization run
+- `npm run build` — **passed**, Vite 8.3.2, 2.40 s. The production JS chunk
+  is 1,561.67 kB minified and triggers Vite's >500 kB advisory; build exits 0.
+- `npx playwright test --reporter=list` — **50 passed**, 0 failed, 7.2 min,
+  Chromium, one worker. This includes the four production-build tests.
+- The production-playability test covers title boot, starting/skipping the
+  cutscene, and village movement with browser/network error checks. The suite
+  also separately verifies nested-path asset loading and production developer
+  tools are unavailable. Item collection and persistence are exercised in the
+  focused `abandoned-house.spec.js` development test.
 
 ## How the tests reach into the game
 
-The dev hooks (`window.__phaserGame`, dev cheat panel) are the test seam:
-tests use `GOTO <SCENE>` to jump to a scene, `scene.player.body.reset(x, y)`
-to teleport, and poll scene fields/objective text. This is why the "do not
-remove developer cheats or test hooks" rule is absolute — the whole e2e suite
-depends on them.
+Development tests use `window.__phaserGame` and the dev cheat panel as a test
+seam: tests use `GOTO <SCENE>` to jump to a scene, `scene.player.body.reset(x, y)`
+to teleport, and poll scene fields/objective text. The production-build tests
+exercise the game without these development-only hooks. Do not remove the
+hooks from development builds without replacing the coverage they support.
 
 ## Verified results (from this session's runs, command + count)
 
@@ -49,17 +60,24 @@ depends on them.
   existing pattern. No assertion was weakened. Evidence:
   `artifacts/tunnels-upgrade/` phase report, probe JSON output recorded in
   [phases/PHASE_2B_TUNNELS_ART.md](phases/PHASE_2B_TUNNELS_ART.md).
-- **Production chunk advisory (open, benign):** the bundle exceeds 500 kB
-  minified; Vite prints a code-splitting suggestion every build. Cosmetic
-  build log noise, no runtime impact; a candidate future improvement.
-- No other failures or flakes were observed in any recorded run.
+- **Production chunk advisory (open, benign):** the latest production JS chunk
+  is 1,561.67 kB minified; Vite prints a code-splitting suggestion. The build
+  succeeds and the full production-build suite passes. No change made because
+  code splitting is outside the critical-bug scope.
+- The earlier production smoke-test attempt extended into blind-walk item
+  pickup and failed to reach the key. That navigation is not treated as a game
+  defect: deterministic pickup and persistence remain covered by the focused
+  abandoned-house tests. The final production smoke test retains title,
+  cutscene, and movement checks; the final full suite passed **50/50**.
+- No other failures were observed in the final full-suite run.
 
 ## Build verification
 
 `npm run build` is part of every phase's gate. Recorded results: Phase 2B
 5.98 s, Phase 2C 1.68 s, Phase 2D 1.03–3.69 s (final), Phase 2E 1.43 s, all
-clean. The production-build suite additionally proves the built bundle is
-playable from the title screen with cheats hidden.
+clean at the time. Current finalization build completed in 2.40 s with the
+chunk-size advisory noted above. The production-build suite additionally
+proves the built bundle is playable from the title screen with cheats hidden.
 
 ## Quality practices in place
 

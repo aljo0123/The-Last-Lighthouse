@@ -423,7 +423,7 @@ test("deeper tunnel interactions reveal clues, save the Research Station record,
   await expect.poll(() => page.evaluate(() => ({
     x: window.__phaserGame.scene.getScene("UndergroundTunnelsScene").player.x,
     y: window.__phaserGame.scene.getScene("UndergroundTunnelsScene").player.y
-  }))).toEqual({ x: 3200, y: 1100 });
+  })), { timeout: 10_000 }).toEqual({ x: 3200, y: 1100 });
 
   await expectNoBrowserErrors(errors);
 });

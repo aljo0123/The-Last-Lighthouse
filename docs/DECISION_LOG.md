@@ -6,8 +6,10 @@ specific phase, the phase report has the fuller story.
 
 ## D1 — Artwork as deterministic generated PNGs, not hand-drawn or stock art
 
-**Decision:** every scene asset is produced by a committed Node script that
-draws pixels directly and encodes PNGs with a hand-written encoder.
+**Decision:** scene-art assets in the documented generator pipeline are
+produced by Node scripts that draw pixels and encode PNGs with a hand-written
+encoder. The village exterior generator is currently uncommitted work; see
+`ART_PIPELINE.md` and the Phase 3B working-tree note.
 **Alternatives:** external sprite packs (rejected: licensing + originality for
 a portfolio piece); hand-drawn in an editor (rejected: not reproducible, no
 pipeline, and edits can't be diffed).
@@ -41,14 +43,14 @@ layer's call site restores the pre-art rendering in that case.
 instead of crashing the scene. Verified across all suites passing after each
 phase.
 
-## D5 — Test seams stay in production behind an opt-in
+## D5 — Test seams stay out of production
 
-**Decision:** the cheat panel and `window.__phaserGame` are enabled in dev and
-in production only with `?dev=1`.
+**Decision:** the cheat panel and `window.__phaserGame` are enabled only in
+Vite development mode. Production builds cannot enable them with `?dev=1`.
 **Alternative:** stripping debug hooks from the bundle.
-**Reason:** the e2e suite is built entirely on these seams, and the
-production-build test proves the published game ships with them disabled.
-Removing them would trade real test coverage for a marginal bundle size win.
+**Reason:** development E2E tests use these seams, while production smoke tests
+exercise the published game without them. This keeps production gameplay free
+of developer shortcuts without reducing development coverage.
 
 ## D6 — Timeout raised on one test instead of weakening it
 
@@ -81,12 +83,9 @@ existing fill recolors.
 switch logic in the one place that already owns it. Chosen after the first
 attempt (untinted art) visibly muted the state distinction in captures.
 
-## D9 — Documentation is part of the definition of done
+## D9 — Evidence-linked documentation
 
-**Decision:** every phase ends with evidence capture, a phase report, and doc
-updates — established by the documentation phase and required for all future
-phases.
-**Reason:** portfolio credibility depends on verifiable chains from claim →
-file → screenshot → test result; reconstructing that after the fact is
-expensive and lossy (the pre-Phase-2B history is already partially
-unrecoverable without VCS).
+**Decision:** completed phases record evidence, a phase report, and relevant
+documentation updates. Work that is still under review is identified as such.
+**Reason:** portfolio claims should be traceable from claim → implementation or
+artifact → test result. Historical gaps are identified rather than recreated.

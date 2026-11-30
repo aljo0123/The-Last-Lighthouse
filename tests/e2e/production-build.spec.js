@@ -4,7 +4,6 @@ import { expect, test } from "@playwright/test";
 // hosts it, so the relative asset base is exercised for real.
 const DIST_ORIGIN = "http://127.0.0.1:4174";
 const DIST_URL = `${DIST_ORIGIN}/game/`;
-const DIST_DEV_URL = `${DIST_URL}?dev=1`;
 
 const START_POINT = { x: 480, y: 300 };
 const GAME_WIDTH = 960;
@@ -191,6 +190,7 @@ test("production build ships without the developer cheat panel", async ({ page }
 test("production build is playable from the title screen", async ({ page }) => {
   test.setTimeout(180_000);
   const failures = collectNetworkFailures(page);
+  const errors = captureBrowserErrors(page);
 
   await page.goto(DIST_URL);
   await waitForTitleReady(page);
@@ -225,24 +225,23 @@ test("production build is playable from the title screen", async ({ page }) => {
   const moveDiff = await readFrameDiff(page, beforeMove, afterMove);
   expect(moveDiff.changedPct).toBeGreaterThan(0.5);
 
+
+
   expect(failures, failures.join("\n")).toEqual([]);
+  expect(errors.pageErrors, errors.describe()).toEqual([]);
+  expect(errors.consoleErrors, errors.describe()).toEqual([]);
 });
 
-test("?dev=1 opts the developer tools back into a production build", async ({ page }) => {
+test("?dev=1 cannot enable developer tools in a production build", async ({ page }) => {
   test.setTimeout(90_000);
 
-  await page.goto(DIST_DEV_URL);
+  await page.goto(`${DIST_URL}?dev=1`);
   await waitForTitleReady(page);
 
-  // The panel is created but stays folded away until F2 is pressed.
   const panel = page.getByLabel("Developer cheat panel");
-  await expect(panel).toHaveCount(1);
+  await expect(panel).toHaveCount(0);
   await page.keyboard.press("F2");
-  await expect(panel).toBeVisible();
-
-  expect(await page.evaluate(() => typeof window.__phaserGame)).toBe("object");
-
-  await panel.locator("input").fill("DEBUG");
-  await panel.locator("input").press("Enter");
-  await expect(panel).toContainText("World state:");
+  await expect(panel).toHaveCount(0);
+  expect(await page.evaluate(() => typeof window.__phaserGame)).toBe("undefined");
+  expect(await page.evaluate(() => typeof window.__audioDirector)).toBe("undefined");
 });

@@ -14,7 +14,7 @@ marked `[TO CONFIRM]`).
 | 2D | Lighthouse interior original artwork pass | complete | [phases/PHASE_2D_LIGHTHOUSE_ART.md](phases/PHASE_2D_LIGHTHOUSE_ART.md) | `artifacts/lighthouse-upgrade/` |
 | 2E | Lighthouse Upper lamp-room artwork pass | complete | [phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md](phases/PHASE_2E_LIGHTHOUSE_UPPER_ART.md) | `artifacts/lighthouse-upper-upgrade/` |
 | 3A | HUD/interface polish: in-game HUD title removed, translucent panel style | complete | [phases/PHASE_3A_HUD_POLISH.md](phases/PHASE_3A_HUD_POLISH.md) | `artifacts/phase3a-hud-polish/` |
-| 3B | Next phase — not started | planned | — | — |
+| 3B | Village exterior art: generator, scene integration, 29 generated assets, and capture evidence currently present in the working tree; owner review/final Git selection pending | ongoing (uncommitted) | [DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md) | `artifacts/village-upgrade/` |
 
 ## Pre-documentation history (reconstructed from evidence only)
 
